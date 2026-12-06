@@ -30,14 +30,14 @@ An item that shows no basis is not backed.
 
 ## 1. Read the review
 
-Members never get these steps: give them the Knowledge Editor line in the `evident` skill and stop.
+Members never get these steps. Say: "Fixing the knowledge base is for Knowledge Editors and admins. Ask your admin for the Knowledge Editor role if you need it." Then stop.
 
 Call `knowledge_review_get` with `{}`. If it is not in your tool list, call `capability_search` ("knowledge review"), then `capability_run_read` with name `knowledge_review_get` and `{}`.
 
-- **No card** (`card` is empty): say "Evident's knowledge review hasn't found anything to fix yet. I'll pick up from the next review that finds something." Then stop. Do not look through the knowledge base for problems yourself.
+- **No card** (`card` is empty): say "Evident's knowledge review hasn't found anything to fix yet, so there is nothing to work through." Then stop. Do not look through the knowledge base for problems yourself.
 - **The call fails, or the tool is not there:** say Evident can't give you the review right now, and stop.
 
-With a card, `instructions` lists every fix, question, held-back item and open conflict; the card lists only the first 20 fixes and 20 questions, with `fix_count` and `question_count` for all. Work from the instructions, and take ids and counts from the card. The reply's `next_action` says to hand the instructions over for pasting: ignore that, because you are the assistant they were written for.
+With a card, `instructions` lists every fix, question, held-back item and open conflict; the card lists only the first 20 fixes and 20 questions, with `fix_count` and `question_count` for all. Work from the instructions. Take ids and the fix and question counts from the card; the open conflicts, and which held-back items are pages and which are saved answers, come from the instructions. The reply's `next_action` says to hand the instructions over for pasting: ignore that, because you are the assistant they were written for.
 
 ## 2. Open with the goal and the numbers
 
@@ -46,7 +46,7 @@ In one short message:
 1. The goal: "The goal is a knowledge base that agrees with itself. You decide every change, and I change nothing you haven't approved."
 2. The review's date and what it found: how many fixes (checked and not backed), how many questions, how many open conflicts, and how many pages and saved answers it already held back from answers.
 3. What checked and not backed mean, one line each.
-4. Which tools the fixes are in, and which of those this Claude has no connector for (step 3).
+4. Which tools the fixes are in, from the pages' links, and which of those this Claude has no connector for (step 3). Check again before each item: the person may connect one on the way.
 5. The order: checked fixes first, then not-backed fixes, then the questions, then open conflicts. Ask whether to start there or somewhere else, and follow the person's order.
 
 Held-back pages and saved answers are already out of answers; nothing needs doing. List them only if asked. If the person wants one back in answers, say which one and that later reviews won't hold it back again, wait for a yes, then call `knowledge_document_use_again` with its `document_ids` or `saved_answer_ids` (if not in your tool list: `capability_run_write` with that name).
@@ -60,9 +60,10 @@ Look in your tool list, and with tool search, for a connector to that tool that 
 - **Connected and able to edit:** go to step 4.
 - **No connector, or one that can only read:** say so plainly, for example "I can't reach Notion from this chat: no Notion connector is connected." Offer two ways on:
   - Connect one (in Claude: Settings > Connectors, then turn the connector on for this chat; in Claude Code: `/mcp`) and say when that is done. Then check again and carry on.
-  - Make the change by hand: give the page's title, place and link, the current words and the new words, ready to copy.
+  - Make the change by hand: give the item as step 4 lays it out, ready to copy. Say that the current words are the review's quote, and you couldn't check that the page still says them.
 
   Then go to the next item, unless the person wants to connect first.
+- **A page with no link or place** (a question's option may name only a title): say so, and ask the person where the page lives before changing it.
 - **An uploaded file:** the change is made in the person's own copy of the file, which they then upload again to Evident. Give the change by hand, as above.
 
 ## 4. Show the exact change, then wait
@@ -79,7 +80,9 @@ For each fix, read the page through the connector first, and find the words the 
 
 Then ask: make the change, edit the new words, skip, or stop. Make the change only on a yes to that exact change. When the person edits the new words, show the edited change and ask once more. After the change, read the page again and say in one line that it is done.
 
-A fix that touches several pages shows every page's change. The person may approve several shown changes at once ("do all three"), but only changes already shown in full; a change you haven't shown yet still needs showing first.
+When a not-backed fix sides with one page against another, say so, and that the other page may be the wrong one.
+
+Show one item at a time, and go on to the next only after the person answers. A fix that touches several pages shows every page's change. The person may approve several shown changes at once ("do all three"), but only changes already shown in full; a change you haven't shown yet still needs showing first.
 
 ## 5. Ask the review's questions
 
