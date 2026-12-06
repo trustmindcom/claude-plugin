@@ -81,6 +81,7 @@ Read the file before acting, and read only the files you need. Each one is short
 | A questionnaire, RFI or RFP on a customer's vendor portal (OneTrust, Whistic, ServiceNow, a link), including answers changed on the portal | `references/portal.md` | Anyone |
 | Review or approve answers, or "what's waiting on me?" | `references/review.md` | Editors, admins, anyone with a review request |
 | Documents, integrations, conflicts, gaps, saved answers | `references/knowledge.md` | Editors, admins |
+| "Fix my knowledge base": the knowledge review's fixes and questions, worked through at the pages' sources | The `fix-knowledge-base` skill | Editors, admins |
 | Products, approvals, routing, answer style, members, Slack or Teams, the Trust Center | `references/setup.md` | Admins |
 | "Show me", "where is that?", a tour of the app | `references/tour.md` | Anyone, with a browser tool |
 | Deciding whether to suggest a feature | `references/moments.md` | Anyone |
