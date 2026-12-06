@@ -71,7 +71,7 @@ For each rule or batch, in order:
 1. Check the connector for the tools it touches (step 2). Research every not-backed item in it first (step 5).
 2. Show exactly what it will change, in the formats in `references/batches.md`, and wait for a yes. The person can approve the whole batch, drop items from it, edit an item, or skip it. Several batches can share one yes when each is shown in full.
 3. Make the approved changes. Read each page again afterwards to check the change landed. A yes to changes you can't make (no connector) puts them on the by-hand list.
-4. Report progress in one line: "That closed 7 problems. 45 left." Count as `references/batches.md` says, and name anything that failed or was left out, and why.
+4. Report progress in one line: "That closed 7 problems. 45 left." Count as `references/batches.md` says, and name anything that failed or was left out, and why. Where the host shows the Evident widget, call `knowledge_review_get` again after the batch: its newer card shows what closed, and you write only what it does not show.
 
 Then go on to the next batch.
 

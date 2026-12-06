@@ -65,4 +65,8 @@ If a tool is not in your tool list, call `capability_search` with what you want 
 
 ## Counting progress
 
-A fix or question is closed when its change landed: the page reads the new words on a second read, or the person answered the question and its pages were changed. A conflict is closed only when Evident no longer lists it as open (list the open conflicts again after the batch) or when it is settled one at a time. Changing a page at its source doesn't close a conflict until Evident syncs the page, so count such a conflict as "should close at the next sync", not closed. Report "That closed N problems. M left." after each batch, and name what failed.
+- **An Evident action** (a questionnaire deleted, a sync stopped, a conflict settled) closes its problems at once, when the tool reports success. A conflict counts as closed only when Evident no longer lists it as open, so list the open conflicts again after the batch.
+- **A fix at the source** is fixed when the page reads the new words on a second read, but it reaches Evident only at the source's next sync. Say so: "That closed 7 problems; 5 more are fixed at the source and close when Evident next syncs. 40 left." A conflict that depends on that page closes then too.
+- **A question** is closed when the person answered it and its pages were changed.
+
+Name what failed or was left out, and why.
