@@ -1,0 +1,68 @@
+# Rules, batches and changes
+
+How to offer rules, show a batch, and make each kind of change. Every change here runs only after the person's yes to it.
+
+## Rules
+
+A rule clears many problems with one decision. Offer the two or three that would clear the most of what is actually there, each with what it would close: "Applying every checked fix closes 18 problems on 11 pages." A tidy-up rule for held-back pages closes no open problems: say what it does instead ("takes 14 held-back pages out of Evident; no open problems change") and offer it after the rules that close problems. Don't offer a rule that matches nothing. Then ask: "Any rules of your own? For example, 'the Security Policy wins over any FAQ page'."
+
+Principles:
+
+- A rule only selects items. Each rule becomes a batch, and the batch is shown in full before anything changes.
+- Rules never cross the safety lines: no third-party documents, no conflicts settled in bulk, no not-backed item treated as settled.
+- A rule the person writes is said back in one line, with what it matches, before it becomes a batch. If it is ambiguous, ask once.
+- Rules last for this conversation only. Say so if the person asks.
+
+Examples, when they fit what's there:
+
+- **Apply every checked fix.** All fixes the review marks checked, grouped by tool. Not-backed fixes and third-party documents stay out.
+- **Delete old customer questionnaires behind several conflicts.** A customer questionnaire that is completed or submitted (never one still in progress), dated before a cut-off (suggest two years; the person picks), whose answers are a side of two or more open conflicts. Find each conflict's sides with `knowledge_conflict_get` (or `conflict_get`), and questionnaire status and dates with `questionnaires_list` (or `questionnaire_list`); say which date you used. Show each questionnaire's name, status, date and the conflicts it closes. Deleting takes its answers out of future answers and leaves the other side of each of those conflicts standing.
+- **Stop syncing pages the source marks archived.** The review already holds these back from answers (`held`, reason archived). Stopping the sync takes them out of Evident until someone includes them again; the pages stay at their source.
+- **Archive exact copies.** For a page the review held back as a copy, archive the copy at its source and keep the original it names.
+- **One source wins over another.** From the person ("the Security Policy wins over any FAQ page"): every not-backed disagreement between those sources is fixed on the losing side, after you have read both sides.
+
+## Showing a batch
+
+Start with one line: the rule, how many changes, how many problems it closes, and how many items are checked, not backed, or Evident actions. Then every change, each in full, grouped by tool and page. For more than 15 changes, show them in parts of up to 15, each part approved on its own. Then ask: run all of them, drop or edit any, or skip the batch.
+
+**A change to words on a page:**
+
+- the basis: checked (naming the stronger source) or not backed, with your recommendation and what you read;
+- the page by its real title and place, with its link;
+- why, in a line;
+- **Now:** the current words, exactly as on the page (read the page first; if the words are gone, say the page changed since the review and leave the item out);
+- **New:** the replacement words.
+
+**A change to a whole page at its source** (archive, delete, move or merge): the basis, the page by title, place and link, why, what happens to the page, and where its content stays. Offer to archive rather than delete. Delete a page at its source only when the person asks for that exact deletion.
+
+**In GitHub:** a change goes in as a pull request, unless the person asks for a commit to a named branch. Say which in the batch.
+
+**No connector for the tool:** the change is shown the same way, marked "to make by hand". Say that the current words are the review's quote, not checked against the page.
+
+**A file uploaded to Evident:** the person changes their own copy of the file. Replacing the file in Evident is two changes, each shown and approved: upload the new version (`references/knowledge.md` in the `evident` skill), then delete the old one, which is permanent.
+
+**An Evident action:** what it does, to what (by name), what it settles and what it leaves standing, and whether it can be undone (table below).
+
+## Finding the source tool
+
+From the page's link: `notion.so` or `notion.site` is Notion, `atlassian.net` is Confluence, `docs.google.com` or `drive.google.com` is Google Drive, `github.com` is GitHub. A page with no link can take its tool from another item naming the same page with the same place. Otherwise, a page with no link or another address (a company's own Confluence server, a website, Drata) is unknown: ask the person where the page lives. A connector that can only read counts as missing for changes, but can still be used for research.
+
+## Evident actions
+
+If a tool is not in your tool list, call `capability_search` with what you want to do, then the run tool it names, with the tool's name and arguments.
+
+| Action | Tool | Undo |
+| --- | --- | --- |
+| Delete a questionnaire | `questionnaires_delete` (or `questionnaire_delete`) with its ids | Restorable from the dashboard for 30 days |
+| Delete an uploaded document | `knowledge_document_delete` (or `knowledge_base_remove`) | None: permanent |
+| Stop syncing a page, file or folder | `integrations_source_selection_save` | Include the item again |
+| Put a held-back page or saved answer back in answers | `knowledge_document_use_again` with `{"document_ids": [...]}` or `{"saved_answer_ids": [...]}` | Later reviews won't hold it back again |
+| Settle a conflict | `references/knowledge.md` in the `evident` skill, one at a time | Depends on the choice |
+
+- **Deletes confirm in two calls.** The first call deletes nothing: it returns a summary and a `confirmation_nonce`. Put that summary in the batch you show. After the person's yes, call again with the same arguments plus that `confirmation_nonce`. If the host shows its own confirmation, the person answers there too.
+- **Stopping a sync** changes the source's whole selection. First read it with `integrations_source_browse` (view selection): its mode, includes, excludes, generation and owner generations. Add the pages to its excludes, and save the whole selection back with `expected_generation` and `owner_generations` unchanged. Show the pages that will stop syncing, and nothing else changes.
+- **Use again** is for when the person wants a held-back page or saved answer back in answers: name it, say later reviews won't hold it back again, and wait for a yes.
+
+## Counting progress
+
+A fix or question is closed when its change landed: the page reads the new words on a second read, or the person answered the question and its pages were changed. A conflict is closed only when Evident no longer lists it as open (list the open conflicts again after the batch) or when it is settled one at a time. Changing a page at its source doesn't close a conflict until Evident syncs the page, so count such a conflict as "should close at the next sync", not closed. Report "That closed N problems. M left." after each batch, and name what failed.
