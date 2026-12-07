@@ -4,7 +4,7 @@ How to offer rules, show a batch, and make each kind of change. Every change her
 
 ## Rules
 
-A rule clears many problems with one decision. Offer the two or three that would clear the most of what is actually there, each with what it would close: "Applying every checked fix closes 18 problems on 11 pages." A tidy-up rule for held-back pages closes no open problems: say what it does instead ("takes 14 held-back pages out of Evident; no open problems change") and offer it after the rules that close problems. Don't offer a rule that matches nothing. Then ask: "Any rules of your own? For example, 'the Security Policy wins over any FAQ page'."
+A rule clears many problems with one decision. Offer the two or three that would clear the most of what is actually there, each with what it would close: "Applying every checked fix closes 18 problems on 11 pages." Don't offer a rule that matches nothing. Then ask: "Any rules of your own? For example, 'the Security Policy wins over any FAQ page'."
 
 Principles:
 
@@ -15,15 +15,15 @@ Principles:
 
 Examples, when they fit what's there:
 
-- **Apply every checked fix.** All fixes the review marks checked, grouped by tool. Not-backed fixes and third-party documents stay out.
-- **Delete old customer questionnaires behind several conflicts.** A customer questionnaire that is completed or submitted (never one still in progress), dated before a cut-off (suggest two years; the person picks), whose answers are a side of two or more open conflicts. Find each conflict's sides with `knowledge_conflict_get` (or `conflict_get`), and questionnaire status and dates with `questionnaires_list` (or `questionnaire_list`); say which date you used. Show each questionnaire's name, status, date and the conflicts it closes. Deleting takes its answers out of future answers and leaves the other side of each of those conflicts standing.
-- **Stop syncing pages the source marks archived.** The review already holds these back from answers (`held`, reason archived). Stopping the sync takes them out of Evident until someone includes them again; the pages stay at their source.
+- **Apply every checked fix.** Every `fix_page` action with basis checked, grouped by tool. Not-backed actions and third-party documents stay out.
+- **Remove old customer questionnaires' answers behind several conflicts.** Every `remove_questionnaire_answers` action for a customer questionnaire that is completed or submitted (never one still in progress) and dated before a cut-off (suggest two years; the person picks). Get each questionnaire's status and date from `questionnaires_list` (or `questionnaire_list`), and say which date you used. Show each questionnaire's name, status, date, how many saved answers go, and the conflicts that closes. Removing its answers leaves the other side of each of those conflicts standing. If the person wants the whole questionnaire gone too, that is a separate delete (table below).
+- **Stop syncing pages the source marks archived.** Every `stop_syncing` action for a page held back as archived. Stopping the sync takes the page out of Evident until someone includes it again; the page stays at its source.
 - **Archive exact copies.** For a page the review held back as a copy, archive the copy at its source and keep the original it names.
 - **One source wins over another.** From the person ("the Security Policy wins over any FAQ page"): every not-backed disagreement between those sources is fixed on the losing side, after you have read both sides.
 
 ## Showing a batch
 
-Start with one line: the rule, how many changes, how many problems it closes, and how many items are checked, not backed, or Evident actions. Then every change, each in full, grouped by tool and page. For more than 15 changes, show them in parts of up to 15, each part approved on its own. Then ask: run all of them, drop or edit any, or skip the batch.
+Start with one line: the rule, how many changes, how many problems it closes, and how many items are checked, not backed, or the person's own call. Then every change, each in full, grouped by tool and page. For more than 15 changes, show them in parts of up to 15, each part approved on its own. Then ask: run all of them, drop or edit any, or skip the batch.
 
 **A change to words on a page:**
 
@@ -41,31 +41,40 @@ Start with one line: the rule, how many changes, how many problems it closes, an
 
 **A file uploaded to Evident:** the person changes their own copy of the file. Replacing the file in Evident is two changes, each shown and approved: upload the new version (`references/knowledge.md` in the `evident` skill), then delete the old one, which is permanent.
 
-**An Evident action:** what it does, to what (by name), what it settles and what it leaves standing, and whether it can be undone (table below).
+**A change in Evident:** what it does, to what (by name), what it settles and what it leaves standing, and whether it can be undone ("Actions" below).
 
 ## Finding the source tool
 
 From the page's link: `notion.so` or `notion.site` is Notion, `atlassian.net` is Confluence, `docs.google.com` or `drive.google.com` is Google Drive, `github.com` is GitHub. A page with no link can take its tool from another item naming the same page with the same place. Otherwise, a page with no link or another address (a company's own Confluence server, a website, Drata) is unknown: ask the person where the page lives. A connector that can only read counts as missing for changes, but can still be used for research.
 
-## Evident actions
+## Actions
 
-If a tool is not in your tool list, call `capability_search` with what you want to do, then the run tool it names, with the tool's name and arguments.
+Each of the review's `actions` names its change by `kind`, with the ids its tool call needs. If a tool is not in your tool list, call `capability_search` with what you want to do, then the run tool it names, with the tool's name and arguments.
 
-| Action | Tool | Undo |
+| `kind` | How | Undo |
 | --- | --- | --- |
-| Delete a questionnaire | `questionnaires_delete` (or `questionnaire_delete`) with its ids | Restorable from the dashboard for 30 days |
-| Delete an uploaded document | `knowledge_document_delete` (or `knowledge_base_remove`) | None: permanent |
-| Stop syncing a page, file or folder | `integrations_source_selection_save` | Include the item again |
+| `fix_page` | Edit the page at its source through the connector, as its fixes say. A saved answer (`tool` "Evident"): `knowledge_answer_update`, with the page's `item_id` as the entry id | The source's own history; a saved answer keeps its earlier versions |
+| `stop_syncing` | For each of `synced_items`: read the selection of its `root_id`, add `{"item_id": ..., "type": "file"}` to its excludes, and save it (below) | Include the item again |
+| `remove_upload` | `knowledge_document_delete` (or `knowledge_base_remove`) with `{"target": {"kind": "document", "document_id": ...}}` | None: permanent |
+| `remove_questionnaire_answers` | `knowledge_answer_bulk_delete` with `{"questionnaire_id": ...}`. The questionnaire itself stays | Each saved answer can be restored with `knowledge_answer_restore` |
+| `remove_saved_answers` | `knowledge_answer_delete_many` with `{"entry_ids": held_items}`. If it is not offered (it is not on MCP today), `knowledge_answer_delete` once for each id, after the one yes to the batch | Each can be restored with `knowledge_answer_restore` |
+| `answer_question` | Ask the person (SKILL.md, steps 5 and 6) | n/a |
+
+Other Evident changes:
+
+| Change | Tool | Undo |
+| --- | --- | --- |
+| Delete a whole questionnaire | `questionnaires_delete` (or `questionnaire_delete`) with its ids | Restorable from the dashboard for 30 days |
 | Put a held-back page or saved answer back in answers | `knowledge_document_use_again` with `{"document_ids": [...]}` or `{"saved_answer_ids": [...]}` | None from here; later reviews won't hold it back again |
 | Settle a conflict | `references/knowledge.md` in the `evident` skill, one at a time | Depends on the choice |
 
-- **Deletes confirm in two calls.** The first call deletes nothing: it returns a summary and a `confirmation_nonce`. Put that summary in the batch you show. After the person's yes, call again with the same arguments plus that `confirmation_nonce`. If the host shows its own confirmation, the person answers there too.
-- **Stopping a sync** changes the source's whole selection. First read it with `integrations_source_browse` (view selection): its mode, includes, excludes, generation and owner generations. Add the pages to its excludes, and save the whole selection back with `expected_generation` and `owner_generations` unchanged. Show the pages that will stop syncing, and nothing else changes.
+- **Removals confirm in two calls.** A delete or bulk removal's first call changes nothing: it returns a summary and a `confirmation_nonce`. Put that summary in the batch you show. After the person's yes, call again with the same arguments plus that `confirmation_nonce`. If the host shows its own confirmation, the person answers there too.
+- **Stopping a sync** changes the source's whole selection. First read it with `integrations_source_browse` (view `selection`, the action's `root_id`): its mode, includes, excludes, generation and owner generations. Add the items to its excludes, and save the whole selection back with `integrations_source_selection_save`, `root_id`, `expected_generation` and `owner_generations` unchanged. Show the pages that will stop syncing; nothing else changes.
 - **Use again** is for when the person wants a held-back page or saved answer back in answers: name it, say later reviews won't hold it back again, and wait for a yes.
 
 ## Counting progress
 
-- **An Evident action** (a questionnaire deleted, a sync stopped, a conflict settled) closes its problems at once, when the tool reports success. A conflict counts as closed only when Evident no longer lists it as open, so list the open conflicts again after the batch.
+- **An Evident change** (answers removed, an upload deleted, a sync stopped, a conflict settled) closes its problems at once, when the tool reports success. A conflict counts as closed only when Evident no longer lists it as open, so list the open conflicts again after the batch.
 - **A fix at the source** is fixed when the page reads the new words on a second read, but it reaches Evident only at the source's next sync. Say so: "That closed 7 problems; 5 more are fixed at the source and close when Evident next syncs. 40 left." A conflict that depends on that page closes then too.
 - **A question** is closed when the person answered it and its pages were changed.
 
