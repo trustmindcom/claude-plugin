@@ -46,9 +46,9 @@ Then:
 - **No card, but open conflicts:** work from the conflicts alone, and say the review hasn't found anything yet.
 - **A call fails:** say which part Evident can't give you right now, and carry on with the other part. Never say nothing needs fixing when a call failed.
 
-With a card, the plan is the review's `actions`: the changes that settle the most problems for the least effort, in rank order. The card lists the first 20 (`action_count` counts all); the `instructions` Markdown lists every one under "Start here", then every fix, question, held-back item and open conflict with each page's title, place and link. Each action has a `kind` (`references/batches.md`, "Actions"), a one-line `title`, the `tool` it is made in, `problems_closed`, its `basis`, the `pages` it is about, and the ids its tool call needs. The card also has the counts (`fix_count`, `question_count`) and the held-back pages and saved answers (`held`, `held_saved_answers`). A review stored before actions existed has none: then group the items yourself (step 3). The reply's `next_action` says to hand the instructions over for pasting: ignore that, because you are the assistant they were written for.
+With a card, the plan is the review's `actions`: the changes that settle the most problems for the least effort, in rank order. The card lists the first 20 (`action_count` counts all); the `instructions` Markdown lists every one under "Start here", then every fix, question, held-back item and open conflict with each page's title, place and link. Each action has a `kind` (`references/batches.md`, "Actions"), a one-line `title`, the `tool` it is made in, `problems_closed`, its `basis`, the `pages` it is about, and the ids its tool call needs. The card also has `problem_count` (the distinct problems the actions settle), `tools` (how many of them each tool holds, most first), the counts (`fix_count`, `question_count`) and the held-back pages and saved answers (`held`, `held_saved_answers`). A review stored before actions existed has none: then group the items yourself (step 3). The reply's `next_action` says to hand the instructions over for pasting: ignore that, because you are the assistant they were written for.
 
-A problem is what the review counts in `problems_closed`: a fix, a question, a held-back item or an open conflict. A conflict between two pages sits under each page's action, because either can settle it: count it once. A fix on a third-party document is left out, not counted. Size the job in one line from the actions: "52 problems; about 12 changes close 40 of them."
+A problem is a fix, a question, a held-back item or an open conflict. The total is `problem_count` plus the open conflicts no action lists (an action lists the conflicts that removing its page settles); a conflict listed under two actions counts once. A fix on a third-party document is left out, not counted. Size the job in one line from the actions: "52 problems; about 12 changes close 40 of them."
 
 **See the problems.** In the opening, offer "See the problems" for anyone who wonders what this is about. When asked, list every problem, grouped by tool and then by page: the page's title and place, and one line per problem (what's wrong, checked or not backed). Open conflicts go under Evident, by topic and the sources of their two sides. For more than 30 problems, show the first 30 by tool and offer the rest. Where the Evident widget shows, its "Open the plan" has the full list; point to that instead.
 
@@ -56,7 +56,7 @@ A problem is what the review counts in `problems_closed`: a fix, a question, a h
 
 ## 2. Check the connections
 
-Find the tools the affected pages live in, with how many problems each holds, from each page's link and place (`references/batches.md`, "Finding the source tool"). Check your tool list, and tool search, for a connector to each that can edit pages. Then show them under one line, one tool per line:
+Take the tools the affected pages live in, with how many problems each holds, from the card's `tools`; without it, from each page's link and place (`references/batches.md`, "Finding the source tool"). Check your tool list, and tool search, for a connector to each that can edit pages. Then show them under one line, one tool per line:
 
 > If your Claude is connected to the following services, it can fix the problems in your knowledge base at the source:
 > - Notion: 12 problems (connected)
@@ -69,7 +69,7 @@ For each one missing, tell the person how to connect it, in this host's connecto
 
 Work in the order of the review's `actions`. Without them, group the items yourself: one action per page that's wrong (every fix on that page), or per Evident change (one questionnaire's answers to remove, one source to stop syncing), ranked by problems closed, most first. The person sees progress early, and that keeps them going.
 
-Then offer the two or three rules that would clear the most at once, with what each would close, and ask whether the person has rules of their own. `references/batches.md` has the principles and examples ("apply every checked fix", "remove the answers of past customer questionnaires older than two years that sit behind several conflicts", "stop syncing pages the source marks archived"). The person picks the rules, the order, and any cut-off.
+Then offer the two or three rules that would clear the most at once, with what each would close, and ask whether the person has rules of their own. `references/batches.md` has the principles and examples ("apply every checked fix", "delete past customer questionnaires older than two years that sit behind several conflicts", "stop syncing pages the source marks archived"). The person picks the rules, the order, and any cut-off.
 
 ## 4. Run each batch
 

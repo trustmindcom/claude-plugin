@@ -16,7 +16,7 @@ Principles:
 Examples, when they fit what's there:
 
 - **Apply every checked fix.** Every `fix_page` action with basis checked, grouped by tool. Not-backed actions and third-party documents stay out.
-- **Remove old customer questionnaires' answers behind several conflicts.** Every `remove_questionnaire_answers` action for a customer questionnaire that is completed or submitted (never one still in progress) and dated before a cut-off (suggest two years; the person picks). Get each questionnaire's status and date from `questionnaires_list` (or `questionnaire_list`), and say which date you used. Show each questionnaire's name, status, date, how many saved answers go, and the conflicts that closes. Removing its answers leaves the other side of each of those conflicts standing. If the person wants the whole questionnaire gone too, that is a separate delete (table below).
+- **Delete old customer questionnaires behind several conflicts.** A customer questionnaire that is completed or submitted (never one still in progress), dated before a cut-off (suggest two years; the person picks), whose answers are a side of two or more open conflicts. Find each conflict's sides with `knowledge_conflict_get` (or `conflict_get`), and status and dates with `questionnaires_list` (or `questionnaire_list`); say which date you used. Show each questionnaire's name, status, date and the conflicts behind it. Offer, for each: delete the questionnaire (restorable for 30 days; its conflicts leave the open list), or only the saved answers the review flagged (its `remove_questionnaire_answers` or `remove_saved_answers` action with that `questionnaire_id`). Either leaves the other side of each conflict standing. Count a conflict closed only when Evident no longer lists it as open.
 - **Stop syncing pages the source marks archived.** Every `stop_syncing` action for a page held back as archived. Stopping the sync takes the page out of Evident until someone includes it again; the page stays at its source.
 - **Archive exact copies.** For a page the review held back as a copy, archive the copy at its source and keep the original it names.
 - **One source wins over another.** From the person ("the Security Policy wins over any FAQ page"): every not-backed disagreement between those sources is fixed on the losing side, after you have read both sides.
@@ -53,11 +53,11 @@ Each of the review's `actions` names its change by `kind`, with the ids its tool
 
 | `kind` | How | Undo |
 | --- | --- | --- |
-| `fix_page` | Edit the page at its source through the connector, as its fixes say. A saved answer (`tool` "Evident"): `knowledge_answer_update`, with the page's `item_id` as the entry id | The source's own history; a saved answer keeps its earlier versions |
+| `fix_page` | Edit each of its `pages` at its source through the connector, as its fixes say; one fix can span pages in several tools (its `title` names them). A saved answer: `knowledge_answer_update` with `{"entry_id": its item_id, "answer_text": ...}` | The source's own history; a saved answer keeps its earlier versions |
 | `stop_syncing` | For each of `synced_items`: read the selection of its `root_id`, add `{"item_id": ..., "type": "file"}` to its excludes, and save it (below) | Include the item again |
 | `remove_upload` | `knowledge_document_delete` (or `knowledge_base_remove`) with `{"target": {"kind": "document", "document_id": ...}}` | None: permanent |
-| `remove_questionnaire_answers` | `knowledge_answer_bulk_delete` with `{"questionnaire_id": ...}`. The questionnaire itself stays | Each saved answer can be restored with `knowledge_answer_restore` |
-| `remove_saved_answers` | `knowledge_answer_delete_many` with `{"entry_ids": held_items}`. If it is not offered (it is not on MCP today), `knowledge_answer_delete` once for each id, after the one yes to the batch | Each can be restored with `knowledge_answer_restore` |
+| `remove_questionnaire_answers` | `knowledge_answer_bulk_delete` with `{"questionnaire_id": ...}`: every saved answer from the questionnaire, all of them flagged. The questionnaire itself stays | Each saved answer can be restored with `knowledge_answer_restore` |
+| `remove_saved_answers` | `knowledge_answer_delete_many` with `{"entry_ids": [...]}`, the `item_id` of each of its `pages`. If it is not offered (it is not on MCP today), `knowledge_answer_delete` once for each id, after the one yes to the batch | Each can be restored with `knowledge_answer_restore` |
 | `answer_question` | Ask the person (SKILL.md, steps 5 and 6) | n/a |
 
 Other Evident changes:
