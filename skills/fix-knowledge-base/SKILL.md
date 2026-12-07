@@ -50,13 +50,20 @@ With a card, `instructions` lists every fix, question, held-back item and open c
 
 A problem is one fix, one question or one open conflict. A fix on a third-party document is left out, not counted. Held-back pages are already out of answers: they are not problems, but tidying them can still be a rule (`references/batches.md`). Size the job in one line, from the ranked actions (or your own grouping, step 3): "52 problems; about 12 fixes close 40 of them."
 
+**See the problems.** In the opening, offer "See the problems" for anyone who wonders what this is about. When asked, list every problem, grouped by tool and then by page: the page's title and place, and one line per problem (what's wrong, checked or not backed). Open conflicts go under Evident, by topic and the sources of their two sides. For more than 30 problems, show the first 30 by tool and offer the rest. Where the Evident widget shows, its "Open the plan" has the full list; point to that instead.
+
 **The Evident widget.** Whenever an Evident tool's reply says it is shown in the Evident widget, the person already sees what the widget shows (the size, the actions, the tools, progress): write only what it does not show. Without the widget, give the same in text.
 
 ## 2. Check the connections
 
-List the tools the affected pages live in, with how many problems each holds, from each page's link and place (`references/batches.md`, "Finding the source tool"). Check your tool list, and tool search, for a connector to each that can edit pages.
+Find the tools the affected pages live in, with how many problems each holds, from each page's link and place (`references/batches.md`, "Finding the source tool"). Check your tool list, and tool search, for a connector to each that can edit pages. Then show them under one line, one tool per line:
 
-For each one missing, say what connecting it unlocks: "Connect Confluence to fix 9 problems." Tell the person how, in this host's connector settings (in Claude: Settings > Connectors, then turn the connector on for this chat; in Claude Code: `/mcp`). Then carry on with the rest; check again before each batch, because the person may connect one on the way. Pages you can't reach go to the wrap-up as changes to make by hand.
+> If your Claude is connected to the following services, it can fix the problems in your knowledge base at the source:
+> - Notion: 12 problems (connected)
+> - Confluence: 9 problems (not connected: connect Confluence to fix these 9)
+> - Google Drive: 4 problems (connected, but read-only: connect a Google Drive connector that can edit)
+
+For each one missing, tell the person how to connect it, in this host's connector settings (in Claude: Settings > Connectors, then turn the connector on for this chat; in Claude Code: `/mcp`). Then carry on with the rest; check again before each batch, because the person may connect one on the way. Pages you can't reach go to the wrap-up as changes to make by hand.
 
 ## 3. Plan: rules and batches first
 
