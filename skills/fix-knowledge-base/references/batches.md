@@ -56,8 +56,8 @@ Each of the review's `actions` names its change by `kind`, with the ids its tool
 | `fix_page` | Edit each of its `pages` at its source through the connector, as its fixes say; one fix can span pages in several tools (its `title` names them). A saved answer: `knowledge_answer_update` with `{"entry_id": its item_id, "answer_text": ...}` | The source's own history; a saved answer keeps its earlier versions |
 | `stop_syncing` | For each of `synced_items`: read the selection of its `root_id`, add `{"item_id": ..., "type": "file"}` to its excludes, and save it (below) | Include the item again |
 | `remove_upload` | `knowledge_document_delete` (or `knowledge_base_remove`) with `{"target": {"kind": "document", "document_id": ...}}` | None: permanent |
-| `remove_questionnaire_answers` | `knowledge_answer_bulk_delete` with `{"questionnaire_id": ...}`: every saved answer from the questionnaire, all of them flagged. The questionnaire itself stays | Each saved answer can be restored with `knowledge_answer_restore` |
-| `remove_saved_answers` | `knowledge_answer_delete_many` with `{"entry_ids": [...]}`, the `item_id` of each of its `pages`. If it is not offered (it is not on MCP today), `knowledge_answer_delete` once for each id, after the one yes to the batch | Each can be restored with `knowledge_answer_restore` |
+| `remove_questionnaire_answers` | `knowledge_answer_bulk_delete` with `{"questionnaire_id": ...}`: every saved answer from the questionnaire, all of them flagged. The questionnaire itself stays. If its first call counts more saved answers than the action's `pages`, answers were saved since: don't confirm it, and delete the action's `pages` one by one as for `remove_saved_answers` | Each saved answer can be restored with `knowledge_answer_restore` |
+| `remove_saved_answers` | `knowledge_answer_delete` with `{"entry_id": ...}`, once for the `item_id` of each of its `pages`, after the one yes to the batch | Each can be restored with `knowledge_answer_restore` |
 | `answer_question` | Ask the person (SKILL.md, steps 5 and 6) | n/a |
 
 Other Evident changes:
