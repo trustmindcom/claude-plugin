@@ -33,7 +33,7 @@ Start with one line: the rule, how many changes, how many problems it closes, an
 - **Now:** the current words, exactly as on the page (read the page first; if the words are gone, say the page changed since the review and leave the item out);
 - **New:** the replacement words.
 
-**A change to a whole page at its source** (archive, delete, move or merge): the basis, the page by title, place and link, why, what happens to the page, and where its content stays. Offer to archive rather than delete. Delete a page at its source only when the person asks for that exact deletion.
+**A change to a whole page at its source** (archive, delete, move or merge): the basis, the page by title, place and link, why, what happens to the page, and where its content stays. Offer to archive rather than delete. Delete a page at its source only when the person asks for that exact deletion, and say whether the source keeps it in its trash; if it doesn't, or you can't tell, say the delete is permanent.
 
 **In GitHub:** a change goes in as a pull request, unless the person asks for a commit to a named branch. Say which in the batch.
 
@@ -56,7 +56,7 @@ If a tool is not in your tool list, call `capability_search` with what you want 
 | Delete a questionnaire | `questionnaires_delete` (or `questionnaire_delete`) with its ids | Restorable from the dashboard for 30 days |
 | Delete an uploaded document | `knowledge_document_delete` (or `knowledge_base_remove`) | None: permanent |
 | Stop syncing a page, file or folder | `integrations_source_selection_save` | Include the item again |
-| Put a held-back page or saved answer back in answers | `knowledge_document_use_again` with `{"document_ids": [...]}` or `{"saved_answer_ids": [...]}` | Later reviews won't hold it back again |
+| Put a held-back page or saved answer back in answers | `knowledge_document_use_again` with `{"document_ids": [...]}` or `{"saved_answer_ids": [...]}` | None from here; later reviews won't hold it back again |
 | Settle a conflict | `references/knowledge.md` in the `evident` skill, one at a time | Depends on the choice |
 
 - **Deletes confirm in two calls.** The first call deletes nothing: it returns a summary and a `confirmation_nonce`. Put that summary in the batch you show. After the person's yes, call again with the same arguments plus that `confirmation_nonce`. If the host shows its own confirmation, the person answers there too.
