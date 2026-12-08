@@ -47,7 +47,8 @@ Evident never logs your conversation with Claude, your answers or your documents
 - Pick a side in a knowledge conflict. You choose, one conflict at a time.
 - Write a price, discount or other commercial figure, or accept a contract term.
 - Answer, fill or edit a questionnaire file on your computer. Claude reads it to identify its type, company, due date, products and instructions, then uploads it to Evident for answering.
-- Mix two clients' data, for service providers working for several companies.
+- Look for answers or write them on its own. Evident writes the answers. Claude writes one only when you ask: your own answer as you gave it, or one built from sources you point it to outside Evident, saved only after you OK its exact text.
+- Mix two clients' data, for service providers working for several companies. Answers built from outside sources for a client are made in a chat that holds no other client's data.
 - Fill a portal or change your knowledge (resolve a conflict, edit a saved answer, change a document's visibility, remove knowledge) without first saying what will change and waiting for your go ahead.
 
 ## Which Claude model
