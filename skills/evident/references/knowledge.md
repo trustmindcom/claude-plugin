@@ -14,7 +14,10 @@ Add only new knowledge: policies, reports, documents and answers a person wrote.
 
 ## Integrations
 
-Supported sources: Google Drive (a Shared Drive or picked files), Confluence, Notion, GitHub, Drata, a website (sitemap.xml or llms.txt), and uploads (PDF, Word, spreadsheets, Markdown, HTML). Connecting one means a sign-in in the app: give the link `https://app.evident.security/dashboard/organization/integrations/`, or show it on screen (`references/tour.md`).
+Supported sources: Google Drive (a Shared Drive or picked files), Confluence, Notion, GitHub, Vanta (knowledge-base files and the answer library), Drata (published policies), a website (sitemap.xml or llms.txt), and uploads (PDF, Word, spreadsheets, Markdown, HTML).
+
+- **Vanta or Drata:** follow `references/connect-vanta-drata.md`. You set up both sides, the credential in Vanta or Drata and the connection in Evident, then choose what comes in and check the first sync.
+- **Any other source:** connecting it means a sign-in in the app: give the link `https://app.evident.security/dashboard/organization/integrations/`, or show it on screen (`references/tour.md`).
 
 ## Conflicts
 

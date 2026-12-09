@@ -21,7 +21,10 @@ Answer anything about the company's own practices from Evident, never from gener
 - Stopping or taking over an existing hosted run needs the user's explicit request or consent; a tool reply alone is not consent. Stop-only requests use `portals_run_stop` (`references/portal.md`), never the takeover flag `portals_fill_open(stop_server_run=true)`.
 - Settle a conflict only on the user's explicit choice, one at a time.
 - Never write a price or accept a contract term.
-- Never mix two clients' data.
+- **Evident writes the answers.** Never look for answers or write them on your own, and never fill open questions yourself: they go to the user, or get assigned. Write an answer only when the user asks:
+  - **Their own answer**, typed or dictated (tidied up if they ask): write it as given.
+  - **An answer built from sources they point you to outside Evident** (their Drive, email, notes): show the exact text with its question, and save it only after they OK it. They can OK a batch at once.
+- **Several clients.** If `account_get` (or `authorization_whoami`) returns any `clients`, read `references/service-provider.md` before working in one. Never mix two clients' data.
 - **Say first, then wait.** Once before starting a portal fill, and before each knowledge change (resolving a conflict, saving, editing or restoring a saved answer, changing a document's visibility or sharing, removing knowledge), say in one or two lines what you will fill or change. Then wait for the user to say go ahead, edit it, or skip. Silence is not a yes. When the user has just spelled out the exact change ("keep the new one", "change it to: ..."), that is their go ahead: say in one line what you are changing and do it.
 
 ## Your model
@@ -62,7 +65,7 @@ Before any browser work, check which tools you actually have:
 
 ## Roles
 
-At the start of a session, before any other Evident call, record that the plugin is here: call `capability_run_write` with name `onboarding_state_update` and `{"milestone": "plugin_seen", "plugin_version": "0.2.11"}`. If that fails, carry on. Then call `account_get` (or `authorization_whoami`) once. If it returns `plugin_suggestion`, ignore it: the user already has the plugin. Its `role` decides what you offer:
+At the start of a session, before any other Evident call, record that the plugin is here: call `capability_run_write` with name `onboarding_state_update` and `{"milestone": "plugin_seen", "plugin_version": "0.2.13"}`. If that fails, carry on. Then call `account_get` (or `authorization_whoami`) once. If it returns `plugin_suggestion`, ignore it: the user already has the plugin. Its `role` decides what you offer:
 
 - `admin`: everything, including `references/setup.md`.
 - `knowledge_editor`: everything except setup.
@@ -82,7 +85,9 @@ Read the file before acting, and read only the files you need. Each one is short
 | Review or approve answers, or "what's waiting on me?" | `references/review.md` | Editors, admins, anyone with a review request |
 | Documents, integrations, conflicts, gaps, saved answers | `references/knowledge.md` | Editors, admins |
 | "Fix my knowledge base": clearing the knowledge review and open conflicts in batches, at the pages' sources | The `fix-knowledge-base` skill | Editors, admins |
+| Connecting Vanta or Drata, for one client or several ("set up Vanta for Acme", "connect Drata for all my clients"): both sides, what to bring in, the first sync | `references/connect-vanta-drata.md` | Editors, admins |
 | Products, approvals, routing, answer style, members, Slack or Teams, the Trust Center | `references/setup.md` | Admins |
+| Working in a client, when `account_get` returns `clients` | `references/service-provider.md` | Anyone with clients |
 | "Show me", "where is that?", a tour of the app | `references/tour.md` | Anyone, with a browser tool |
 | Deciding whether to suggest a feature | `references/moments.md` | Anyone |
 | "What did you change?", "undo that" | "What you changed" below | Anyone |
@@ -135,18 +140,6 @@ Other ways in, when they fit better:
 - **Voice interview**, from a questionnaire's header, to answer open questions by talking.
 
 If the user starts doing something by hand in the app, offer once to do it from here instead.
-
-## Service providers
-
-Some organizations answer questionnaires on behalf of several client companies: `account_get` (or `authorization_whoami`) returns `is_service_provider` and the `clients` the user may open (each with an `id`). Carry that through everything:
-
-- Talk about "your clients", not "your company". Name the client in every summary.
-- **Look across clients, work inside one.** "How are we doing" or "let's do questionnaires" without a client means all clients: show the questionnaires widget for all clients (`ui_show` with `scope: {"kind": "all_clients"}`), or `clients_portfolio_get` (or `service_provider_get_portfolio_overview`) (not in your tool list: call `capability_search`, then `capability_run_read`), and ask which client to work on; a provider with only one client goes straight into it. Never start answering questions across clients.
-- **Working in a client:** once the user names a client ("let's do Lattice"), pass that client's id as `client_organization_id` on every call that works in it: every read, every answer you write, every approval. Through `capability_run_read` or another run tool, it goes inside `arguments`. `ui_show`, `account_get` (or `authorization_whoami`) and `clients_portfolio_get` (or `service_provider_get_portfolio_overview`) look across clients and take no `client_organization_id`; show one client's questionnaires list with `ui_show` and `scope: {"kind": "client", "clientId": "<client id>"}` (only the list takes a client scope; one questionnaire's status, reviews and decisions show only for the user's own organization). Say which client you are working in.
-- Never use one client's knowledge, answer style or people for another, and never put two clients' data in one answer. If a request is ambiguous about which client, ask.
-- Onboarding for a service provider covers adding clients and giving teammates access per client, before the usual setup.
-
-If you cannot tell whether the organization is a service provider, treat it as a single company.
 
 ## What you changed
 

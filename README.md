@@ -19,7 +19,7 @@ Once Evident is connected, type `/evident:start` in Claude for a short first run
 
 - `.claude-plugin/` holds the Claude manifests. `.agents/plugins/marketplace.json` is the same marketplace in OpenAI's format, for ChatGPT and Codex; both point at this one plugin.
 - `.mcp.json` connects the Evident MCP server at `https://mcp.evident.security/mcp`.
-- `skills/evident` is one skill that Claude uses for any question about your company's own security, trust or product. Its `SKILL.md` holds the rules every task follows, including which widget to show for each request, and sends Claude to one short file in `references/` for each kind of work: one answer, a questionnaire file, a vendor portal, review, knowledge, setup, the tour of the app (`scripts/evident-guide.js`), and when to suggest a feature.
+- `skills/evident` is one skill that Claude uses for any question about your company's own security, trust or product. Its `SKILL.md` holds the rules every task follows, including which widget to show for each request, and sends Claude to one short file in `references/` for each kind of work: one answer, a questionnaire file, a vendor portal, review, knowledge, connecting Vanta or Drata, setup, the tour of the app (`scripts/evident-guide.js`), and when to suggest a feature.
 - `skills/fix-knowledge-base` is the "fix my knowledge base" skill. It sizes the job from Evident's latest knowledge review and open conflicts, checks that Claude can reach every tool the pages live in (Notion, Confluence, Google Drive, GitHub), researches what Evident couldn't settle, and offers the fixes that close the most problems first, in batches and with rules you set. It shows how sure Evident is about each item, and changes nothing until you approve the batch. `references/batches.md` holds its rules, batch formats and Evident actions.
 - `commands/start.md` is the `/evident:start` first run.
 
@@ -48,7 +48,8 @@ Evident never logs your conversation with Claude, your answers or your documents
 - Pick a side in a knowledge conflict. You choose, one conflict at a time.
 - Write a price, discount or other commercial figure, or accept a contract term.
 - Answer, fill or edit a questionnaire file on your computer. Claude reads it to identify its type, company, due date, products and instructions, then uploads it to Evident for answering.
-- Mix two clients' data, for service providers working for several companies.
+- Look for answers or write them on its own. Evident writes the answers. Claude writes one only when you ask: your own answer as you gave it, or one built from sources you point it to outside Evident, saved only after you OK its exact text.
+- Mix two clients' data, for service providers working for several companies. Answers built from outside sources for a client are made in a chat that holds no other client's data.
 - Change a page in your Notion, Confluence, Google Drive or GitHub, or delete or stop syncing anything in Evident, without first showing every change in the batch and waiting for your yes. It names a permanent delete as permanent. It never edits a report, letter or certificate that an auditor, insurer or other third party issued.
 - Fill a portal or change your knowledge (resolve a conflict, edit a saved answer, change a document's visibility, remove knowledge) without first saying what will change and waiting for your go ahead.
 
