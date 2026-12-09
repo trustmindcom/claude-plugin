@@ -57,10 +57,14 @@ A problem is a fix, a question or an open conflict. What Evident already held ba
 
 **Walk the person through it first.** Before any list, rule, connection check or change, explain in plain words and short paragraphs how this works and what will happen, so the person feels safe going on:
 
-1. **Why:** Evident answers questionnaires and questions from this knowledge base, so a page that is wrong, out of date or contradicts another makes those answers wrong. Fixing the page where it lives fixes the answers.
+1. **Why**, in these words: "Your answers are only as good as the knowledge we use to generate them. When sources disagree, answers can quote the wrong one. Fixing at the source fixes all the answers that follow."
 2. **What the review already did:** it read what was added or changed (`pages_checked` pages and `saved_answers_checked` saved answers, or `changed_count` items; everything, on a first review). It already held back from answers the copies, empty and outdated items it counts in `held_back`. Nothing was deleted, and Use again puts any of them back.
-3. **What's left, biggest wins first:** the size in one line ("52 problems; the first 12 changes fix 40 of them"), and what kinds they are, from what is there: pages that contradict each other, information that is out of date or wrong, and questions only the team can answer.
-4. **What happens next, and what won't:** you go one change, or one group of alike changes, at a time. For each, you show the page, what it says now, what it will say, and why. Nothing changes until the person says yes, and they can skip or stop at any point. You change pages in their Notion, Confluence, Google Drive or GitHub only through the connectors they gave you. Anything that deletes is said plainly, a permanent one as permanent, and deleting what Evident already held back is optional tidy-up at the end.
+3. **What's left, biggest wins first:** the size in one line, saying where the problems come from as "from N integrations" (or "from N integrations and your saved answers"), never "in N tools": "52 problems from 3 integrations and your saved answers; the first 12 changes fix 40 of them." Then what kinds they are, from what is there: pages that contradict each other, information that is out of date or wrong, and questions only the team can answer.
+4. **Two ways to fix**, so the person can choose before starting:
+   - **At the source, with Claude:** best, because it fixes the page for good. It needs Claude connected to that integration, and edit rights there.
+   - **In Evident only:** quick, and it fixes the answers, but the page itself still says the old thing. Fine when the person can't edit the page, or it isn't worth the trouble. In practice: settle an open conflict in Evident, or stop syncing the page so answers stop using it, which takes the whole page out of answers, the right parts too.
+   - Saved answers live in Evident, so editing one is already a fix at the source.
+5. **What happens next, and what won't:** you go one change, or one group of alike changes, at a time. For each, you show the page, what it says now, what it will say, and why. Nothing changes until the person says yes, and they can skip or stop at any point. You change pages in their Notion, Confluence, Google Drive or GitHub only through the connectors they gave you. Anything that deletes is said plainly, a permanent one as permanent, and deleting what Evident already held back is optional tidy-up at the end.
 
 Then ask whether to start, and offer "See the problems". Wait for their go-ahead before step 2.
 
@@ -77,7 +81,7 @@ Take the tools the affected pages live in, with how many problems each holds, fr
 > - Confluence: 9 problems (not connected: connect Confluence to fix these 9)
 > - Google Drive: 4 problems (connected, but read-only: connect a Google Drive connector that can edit)
 
-For each one missing, tell the person how to connect it, in this host's connector settings (in Claude: Settings > Connectors, then turn the connector on for this chat; in Claude Code: `/mcp`). Then carry on with the rest; check again before each batch, because the person may connect one on the way. Pages you can't reach go to the wrap-up as changes to make by hand.
+For each one missing, tell the person how to connect it, in this host's connector settings (in Claude: Settings > Connectors, then turn the connector on for this chat; in Claude Code: `/mcp`). Then carry on with the rest; check again before each batch, because the person may connect one on the way. For a page you can't reach or edit, offer the in-Evident way (step 1) where there is one; otherwise it goes to the wrap-up as a change to make by hand.
 
 ## 3. Plan: rules and batches first
 
