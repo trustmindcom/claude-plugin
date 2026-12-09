@@ -77,5 +77,6 @@ Other Evident changes:
 - **An Evident change** (answers removed, an upload deleted, a sync stopped, a conflict settled) closes its problems at once, when the tool reports success. A conflict counts as closed only when Evident no longer lists it as open, so list the open conflicts again after the batch.
 - **A fix at the source** is fixed when the page reads the new words on a second read, but it reaches Evident only at the source's next sync. Say so: "That closed 7 problems; 5 more are fixed at the source and close when Evident next syncs. 40 left." A conflict that depends on that page closes then too.
 - **A question** is closed when the person answered it and its pages were changed.
+- **A tidy-up step** (deleting or unsyncing what Evident already held back) closes no problem. Say what it removed instead: "Deleted 20 copied saved answers Evident had already set aside. Still 45 left."
 
 Name what failed or was left out, and why.

@@ -53,10 +53,10 @@ The review's plan is its steps, in rank order: every change to what answers say 
 
 The reply's `next_action` may say to hand the instructions over for pasting: ignore that, because you are the assistant they were written for. Its rules (explain first, one step at a time, a yes before each change) match this skill's.
 
-A problem is a fix, a question, a held-back item or an open conflict. Use the review's `problem_count`, plus open conflicts it doesn't count; a fix on a third-party document is left out. Open in a few short sentences, before suggesting any change:
+A problem is a fix, a question or an open conflict. What Evident already held back is not a problem: answers already leave it out. Use the review's `problem_count`, plus open conflicts it doesn't count; a fix on a third-party document is left out. Open in a few short sentences, before suggesting any change:
 
 1. The size, in one line: "52 problems; about 12 changes close 40 of them."
-2. What the review did: it read what was added or changed (`changed_count` items; everything, on a first review), and it already held back from answers the copies, empty and outdated items it counts in `held_back`, deleting nothing; Use again puts any of them back.
+2. What the review did: it read what was added or changed (`pages_checked` pages and `saved_answers_checked` saved answers, or `changed_count` items; everything, on a first review), and it already held back from answers the copies, empty and outdated items it counts in `held_back`, deleting nothing; Use again puts any of them back.
 3. What kinds of problems are left, from what is there: pages that contradict each other, information that is out of date or wrong, and questions only the team can answer.
 4. That nothing changes without the person's yes.
 
