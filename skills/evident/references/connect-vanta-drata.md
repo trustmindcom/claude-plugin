@@ -91,7 +91,7 @@ Before choosing, say plainly what this sync brings in and what it can't. Name ea
 
 ### Vanta policies, as copies
 
-1. Say first that these are copies: they won't update when a policy changes in Vanta. To refresh them later, download and upload again.
+1. Say first that these are copies: they won't update when a policy changes in Vanta. To refresh them later, download and upload again. Also say that Evident checks what comes in against what the client already has and flags conflicts, such as an old policy against a newer one or two different answers to the same question, and that you can walk them through those afterwards.
 2. In Vanta, open the **Policies** page, click **More** (…) and choose **Download Policy Packet**: all policies as one compiled PDF, with their acceptance history. If it isn't offered, download each policy from its own page instead. The file downloads to the user's computer.
 3. Get the file. If you can read the user's Downloads folder, use it from there. Otherwise ask the user to attach it to this chat.
 4. Upload it to the client's Evident as in `references/knowledge.md`, passing `client_organization_id` on each call: `knowledge_document_upload_url_create` (`file_name`, `file_type`, `file_size`), PUT the bytes to the returned URL with its `upload_headers`, then `knowledge_document_create` with the `task_id`.
@@ -99,16 +99,18 @@ Before choosing, say plainly what this sync brings in and what it can't. Name ea
    - **Split:** this is done on the Inbox page. Open the item's `link` in the browser, check the policy list and the sharing there with the user, and on their go click split.
    - **Keep as one file:** on their go, call `inbox_item_answer` with `kind: "policy_split"`, the `item_id`, `answer: "keep"` and `client_organization_id`. The first call returns a `confirmation_nonce`; call again with the same arguments plus the nonce.
 6. Report what was uploaded, and how the split was answered.
+7. **Conflicts.** Check `knowledge_conflict_list` (or `conflict_list`) with `status="open"` (`client_organization_id`). If any are open, say how many and offer to walk the user through them, one at a time, as in "Conflicts" in `references/knowledge.md`. Never pick a side for them.
 
 ### Drata's Knowledge Base, as copies
 
-1. Say first that these are copies: they won't be linked to Drata or change when Drata changes.
+1. Say first that these are copies: they won't be linked to Drata or change when Drata changes. Also say that Evident checks what comes in against what the client already has and flags conflicts, such as an old policy against a newer one or two different answers to the same question, and that you can walk them through those afterwards.
 2. In Drata, open **Settings › Knowledge Base**. Say how many entries there are, and if there are many, roughly how long copying them will take; wait for a go-ahead.
 3. Page through every entry. Copy each question and its approved answer exactly as written. Leave out entries with no answer, and count them.
 4. Put them in one CSV with the header `question,answer`, one pair per row, quoted where needed. Name it after the client, such as "Acme – Drata Knowledge Base.csv".
 5. These become the client's saved answers, so get the user's OK first ("Evident writes the answers" in `SKILL.md`): say how many pairs, name the client, and show the pairs or the file. One OK covers the whole file.
 6. Upload the CSV as in step 4 of "Vanta policies, as copies".
 7. Check they landed as saved answers. Once Evident has read the file (`knowledge_document_list` with `view="flat"`), search two or three of the questions with `knowledge_search`, or show the saved answers (`ui_show` `[{"part": "manager", "tab": "saved_answers"}]`). Report how many came in, and how many were left out with no answer. If they came in as an ordinary document instead of saved answers, say so plainly: Evident still answers from it.
+8. **Conflicts.** Check `knowledge_conflict_list` (or `conflict_list`) with `status="open"` (`client_organization_id`). If any are open, say how many and offer to walk the user through them, one at a time, as in "Conflicts" in `references/knowledge.md`. Never pick a side for them.
 
 ## 6. Choose what comes in, and start the sync
 
