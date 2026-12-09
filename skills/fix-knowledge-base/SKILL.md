@@ -24,10 +24,10 @@ Load the `evident` skill first, and follow its "Never skip these", "Your model",
 
 ## How sure each item is
 
-A fix or question may carry its basis from the review. Keep it on every item you show, in these words:
+A fix or question may carry its basis from the review: checked or not backed. Keep it on every item you show, in plain words; never show the person the labels "checked", "not backed" or "closes N":
 
-- **Checked:** code decided it (an empty page, an exact copy, an archived page), or a stronger source settles it. Name that source.
-- **Not backed:** the review's own reading, and nothing in the knowledge base confirms it. When two sources disagree, say "Nothing in your knowledge base says which is right."
+- **Checked:** code decided it (an empty page, an exact copy, an archived page), or a stronger source settles it. Say "Confirmed:" and name that source: "Confirmed: your Security Policy says AES-256."
+- **Not backed:** the review's own reading, and nothing in the knowledge base confirms it. Say "Not confirmed: this is Evident's reading, and nothing else in your knowledge base confirms it." When two sources disagree, say "Nothing in your knowledge base says which is right."
 
 Take the basis only from the review: an action's, fix's or question's own `basis` (`"checked"` or `"not_backed"`), or what the instructions say about how sure Evident is of that step, fix or question, or, for a held-back page, its hold reason when code decided it (archived, empty, an exact copy), which counts as checked. A page held back as superseded is not backed unless the review gives it a basis. Never work it out from an item's kind, priority, supporting pages or evidence. For a checked item, name the source that settles it from what the review gives: its `reason`, `supporting` items and quoted `evidence`. A fix or question with no basis from the review is not backed. A change the review didn't propose (removing every saved answer from a questionnaire, a rule of the person's own) has no review basis: it is the person's call, and you show what it settles. Your own research (step 5) never turns a not-backed item into a checked one.
 
@@ -53,14 +53,18 @@ The review's plan is its steps, in rank order: every change to what answers say 
 
 The reply's `next_action` may say to hand the instructions over for pasting: ignore that, because you are the assistant they were written for. Its rules (explain first, one step at a time, a yes before each change) match this skill's.
 
-A problem is a fix, a question or an open conflict. What Evident already held back is not a problem: answers already leave it out. Use the review's `problem_count`, plus open conflicts it doesn't count; a fix on a third-party document is left out. Open in a few short sentences, before suggesting any change:
+A problem is a fix, a question or an open conflict. What Evident already held back is not a problem: answers already leave it out. Use the review's `problem_count`, plus open conflicts it doesn't count; a fix on a third-party document is left out.
 
-1. The size, in one line: "52 problems; about 12 changes close 40 of them."
-2. What the review did: it read what was added or changed (`pages_checked` pages and `saved_answers_checked` saved answers, or `changed_count` items; everything, on a first review), and it already held back from answers the copies, empty and outdated items it counts in `held_back`, deleting nothing; Use again puts any of them back.
-3. What kinds of problems are left, from what is there: pages that contradict each other, information that is out of date or wrong, and questions only the team can answer.
-4. That nothing changes without the person's yes.
+**Walk the person through it first.** Before any list, rule, connection check or change, explain in plain words and short paragraphs how this works and what will happen, so the person feels safe going on:
 
-**See the problems.** In the opening, offer "See the problems" for anyone who wonders what this is about. When asked, list every problem, grouped by tool and then by page: the page's title and place, and one line per problem (what's wrong, checked or not backed). Open conflicts go under Evident, by topic and the sources of their two sides. For more than 30 problems, show the first 30 by tool and offer the rest. With a paged reply, list what the steps read so far, and fetch the next ten with the cursor when asked. Where the Evident widget shows, its "Open the plan" has the full list; point to that instead.
+1. **Why:** Evident answers questionnaires and questions from this knowledge base, so a page that is wrong, out of date or contradicts another makes those answers wrong. Fixing the page where it lives fixes the answers.
+2. **What the review already did:** it read what was added or changed (`pages_checked` pages and `saved_answers_checked` saved answers, or `changed_count` items; everything, on a first review). It already held back from answers the copies, empty and outdated items it counts in `held_back`. Nothing was deleted, and Use again puts any of them back.
+3. **What's left, biggest wins first:** the size in one line ("52 problems; the first 12 changes fix 40 of them"), and what kinds they are, from what is there: pages that contradict each other, information that is out of date or wrong, and questions only the team can answer.
+4. **What happens next, and what won't:** you go one change, or one group of alike changes, at a time. For each, you show the page, what it says now, what it will say, and why. Nothing changes until the person says yes, and they can skip or stop at any point. You change pages in their Notion, Confluence, Google Drive or GitHub only through the connectors they gave you. Anything that deletes is said plainly, a permanent one as permanent, and deleting what Evident already held back is optional tidy-up at the end.
+
+Then ask whether to start, and offer "See the problems". Wait for their go-ahead before step 2.
+
+**See the problems.** In the opening, offer "See the problems" for anyone who wonders what this is about. When asked, list every problem, grouped by tool and then by page: the page's title and place, and one line per problem (what's wrong, and whether it is confirmed). Open conflicts go under Evident, by topic and the sources of their two sides. For more than 30 problems, show the first 30 by tool and offer the rest. With a paged reply, list what the steps read so far, and fetch the next ten with the cursor when asked. Where the Evident widget shows, its "Open the plan" has the full list; point to that instead.
 
 **The Evident widget.** Whenever an Evident tool's reply says it is shown in the Evident widget, the person already sees what the widget shows (the size, the actions, the tools, progress): write only what it does not show. Without the widget, give the same in text.
 
@@ -79,7 +83,7 @@ For each one missing, tell the person how to connect it, in this host's connecto
 
 Work in the order of the review's steps. Offer the tidy-up steps last, as optional: answers already leave those items out. Without steps, group the items yourself: one action per page that's wrong (every fix on that page), or per Evident change (one questionnaire's answers to remove, one source to stop syncing), ranked by problems closed, most first. The person sees progress early, and that keeps them going.
 
-Then offer the two or three rules that would clear the most at once, with what each would close, and ask whether the person has rules of their own. `references/batches.md` has the principles and examples ("apply every checked fix", "remove the saved answers of past customer questionnaires older than two years that sit behind several conflicts", "stop syncing pages the source marks archived"). The person picks the rules, the order, and any cut-off.
+Then offer the first change, and the two or three rules that would clear the most at once, each in plain words with what it does and how many problems it fixes, and ask whether the person has rules of their own. `references/batches.md` has the principles and examples ("apply every confirmed fix", "remove the saved answers of past customer questionnaires older than two years that sit behind several conflicts", "stop syncing pages the source marks archived"). The person picks the rules, the order, and any cut-off.
 
 ## 4. Run each batch
 

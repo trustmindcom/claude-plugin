@@ -4,7 +4,7 @@ How to offer rules, show a batch, and make each kind of change. Every change her
 
 ## Rules
 
-A rule clears many problems with one decision. Offer the two or three that would clear the most of what is actually there, each with what it would close: "Applying every checked fix closes 18 problems on 11 pages." Don't offer a rule that matches nothing. Then ask: "Any rules of your own? For example, 'the Security Policy wins over any FAQ page'."
+A rule clears many problems with one decision. Offer the two or three that would clear the most of what is actually there, each with what it would close: "Applying every confirmed fix fixes 18 problems on 11 pages." Don't offer a rule that matches nothing. Then ask: "Any rules of your own? For example, 'the Security Policy wins over any FAQ page'."
 
 Principles:
 
@@ -15,7 +15,7 @@ Principles:
 
 Examples, when they fit what's there:
 
-- **Apply every checked fix.** Every `fix_page` action with basis checked, grouped by tool. Not-backed actions and third-party documents stay out.
+- **Apply every confirmed fix.** Every `fix_page` action with basis checked, grouped by tool. Not-backed actions and third-party documents stay out.
 - **Remove old customer questionnaires' saved answers behind several conflicts.** A customer questionnaire that is completed or submitted (never one still in progress), dated before a cut-off (suggest two years; the person picks), whose saved answers are a side of two or more open conflicts. Find each conflict's sides with `knowledge_conflict_get` (or `conflict_get`), and status and dates with `questionnaires_list` (or `questionnaire_list`); say which date you used. Show each questionnaire's name, status, date and the conflicts behind it. Offer, for each: remove every saved answer from it (`knowledge_answer_bulk_delete` with `{"questionnaire_id": ...}`; its first call gives the count), or only the ones the review flagged (its `remove_saved_answers` or `remove_questionnaire_answers` action with that `questionnaire_id`). Deleting the questionnaire itself is not the fix: its saved answers stay in answers. Removing answers leaves the other side of each conflict standing. Count a conflict closed only when Evident no longer lists it as open.
 - **Stop syncing pages the source marks archived.** Every tidy-up step that stops syncing a page held back as archived; optional, because answers already leave it out. Stopping the sync takes the page out of Evident until someone includes it again; the page stays at its source.
 - **Archive exact copies.** For a page the review held back as a copy, archive the copy at its source and keep the original it names.
@@ -23,11 +23,11 @@ Examples, when they fit what's there:
 
 ## Showing a batch
 
-Start with one line: the rule, how many changes, how many problems it closes, and how many items are checked, not backed, or the person's own call. Then every change, each in full, grouped by tool and page. For more than 15 changes, show them in parts of up to 15, each part approved on its own. Then ask: run all of them, drop or edit any, or skip the batch.
+Start with one line, in plain words: the rule, how many changes, how many problems it fixes, and how many are confirmed, not confirmed, or the person's own call. Then every change, each in full, grouped by tool and page. For more than 15 changes, show them in parts of up to 15, each part approved on its own. Then ask: run all of them, drop or edit any, or skip the batch.
 
 **A change to words on a page:**
 
-- the basis: checked (naming the stronger source) or not backed, with your recommendation and what you read;
+- how sure: "Confirmed:" naming the source that settles it, or "Not confirmed:" with your recommendation and what you read;
 - the page by its real title and place, with its link;
 - why, in a line;
 - **Now:** the current words, exactly as on the page (read the page first; if the words are gone, say the page changed since the review and leave the item out);
