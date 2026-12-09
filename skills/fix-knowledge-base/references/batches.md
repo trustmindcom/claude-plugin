@@ -17,7 +17,7 @@ Examples, when they fit what's there:
 
 - **Apply every checked fix.** Every `fix_page` action with basis checked, grouped by tool. Not-backed actions and third-party documents stay out.
 - **Remove old customer questionnaires' saved answers behind several conflicts.** A customer questionnaire that is completed or submitted (never one still in progress), dated before a cut-off (suggest two years; the person picks), whose saved answers are a side of two or more open conflicts. Find each conflict's sides with `knowledge_conflict_get` (or `conflict_get`), and status and dates with `questionnaires_list` (or `questionnaire_list`); say which date you used. Show each questionnaire's name, status, date and the conflicts behind it. Offer, for each: remove every saved answer from it (`knowledge_answer_bulk_delete` with `{"questionnaire_id": ...}`; its first call gives the count), or only the ones the review flagged (its `remove_saved_answers` or `remove_questionnaire_answers` action with that `questionnaire_id`). Deleting the questionnaire itself is not the fix: its saved answers stay in answers. Removing answers leaves the other side of each conflict standing. Count a conflict closed only when Evident no longer lists it as open.
-- **Stop syncing pages the source marks archived.** Every `stop_syncing` action for a page held back as archived. Stopping the sync takes the page out of Evident until someone includes it again; the page stays at its source.
+- **Stop syncing pages the source marks archived.** Every tidy-up step that stops syncing a page held back as archived; optional, because answers already leave it out. Stopping the sync takes the page out of Evident until someone includes it again; the page stays at its source.
 - **Archive exact copies.** For a page the review held back as a copy, archive the copy at its source and keep the original it names.
 - **One source wins over another.** From the person ("the Security Policy wins over any FAQ page"): every not-backed disagreement between those sources is fixed on the losing side, after you have read both sides.
 
@@ -49,7 +49,7 @@ From the page's link: `notion.so` or `notion.site` is Notion, `atlassian.net` is
 
 ## Actions
 
-Each of the review's `actions` names its change by `kind`, with the ids its tool call needs. If a tool is not in your tool list, call `capability_search` with what you want to do, then the run tool it names, with the tool's name and arguments.
+Each step in the review's instructions gives its exact call: use that. The table is what each kind of step does, and how to make it from a card action's `kind` and ids when the instructions don't give the call. If a tool is not in your tool list, call `capability_search` with what you want to do, then the run tool it names, with the tool's name and arguments.
 
 | `kind` | How | Undo |
 | --- | --- | --- |
