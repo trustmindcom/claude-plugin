@@ -19,7 +19,7 @@ Once Evident is connected, type `/evident:start` in Claude for a short first run
 
 - `.claude-plugin/` holds the Claude manifests. `.agents/plugins/marketplace.json` is the same marketplace in OpenAI's format, for ChatGPT and Codex; both point at this one plugin.
 - `.mcp.json` connects the Evident MCP server at `https://mcp.evident.security/mcp`.
-- `skills/evident` is one skill that Claude uses for any question about your company's own security, trust or product. Its `SKILL.md` holds the rules every task follows, including which widget to show for each request, and sends Claude to one short file in `references/` for each kind of work: one answer, a questionnaire file, a vendor portal, review, knowledge, setup, the tour of the app (`scripts/evident-guide.js`), and when to suggest a feature.
+- `skills/evident` is one skill that Claude uses for any question about your company's own security, trust or product. Its `SKILL.md` holds the rules every task follows, including which widget to show for each request, and sends Claude to one short file in `references/` for each kind of work: one answer, a questionnaire file, a vendor portal, review, knowledge, connecting Vanta or Drata, setup, the tour of the app (`scripts/evident-guide.js`), and when to suggest a feature.
 - `commands/start.md` is the `/evident:start` first run.
 
 ## What the plugin sends to Evident
