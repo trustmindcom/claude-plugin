@@ -1,6 +1,6 @@
 # Connecting Vanta or Drata, both sides
 
-For "set up Vanta for Acme", "connect our Drata", or "do this for all my clients that use Drata". You set up both ends: the API credential in Vanta or Drata, in the user's browser, and the connection in Evident, through Evident's tools. Then you choose what to bring in with the user, start the first sync, offer to copy the subprocessor list, and report what came in. Vanta brings in knowledge-base files and the answer library; Drata brings in published policies (step 5 says what doesn't come across).
+For "set up Vanta for Acme", "connect our Drata", or "do this for all my clients that use Drata". You set up both ends: the API credential in Vanta or Drata, in the user's browser, and the connection in Evident, through Evident's tools. Then you choose what to bring in with the user, start the first sync, report what came in, and bring over the subprocessor list. Vanta brings in knowledge-base files and the answer library; Drata brings in published policies. Step 5 says what doesn't come across, and offers to copy Vanta's policies and Drata's Knowledge Base by hand.
 
 It is for Knowledge Editors and admins of the workspace being connected. For a member, give the Knowledge Editor line in `SKILL.md`. It needs the middle tier (Sonnet) or above; on Haiku, stop with the Haiku message in `SKILL.md`.
 
@@ -85,18 +85,30 @@ Before choosing, say plainly what this sync brings in and what it can't. Name ea
   - Website entries in Vanta's knowledge base. Evident skips them; add the site with Evident's Website source instead (`integrations_website_create`).
   - Controls, tests and evidence.
 - **Drata, comes across:** published policies.
-- **Drata, doesn't:** its knowledge base and answers, controls and evidence. Drata's API doesn't offer them.
+- **Drata, doesn't:**
+  - Its Knowledge Base: the approved questionnaire answers under **Settings › Knowledge Base** (it came from SafeBase). It is separate from policies, and Drata offers no API and no export for it. Say so, then ask: "Do you want me to copy its questions and answers out and upload them for you?" On yes, do "Drata's Knowledge Base, as copies" below.
+  - Controls, tests and evidence.
 
 ### Vanta policies, as copies
 
-1. Say first that these are copies: they won't update when a policy changes in Vanta. To refresh them later, export and upload again.
-2. In Vanta, go to **Compliance › Documents** and click **Export all**. The file downloads to the user's computer.
+1. Say first that these are copies: they won't update when a policy changes in Vanta. To refresh them later, download and upload again.
+2. In Vanta, open the **Policies** page, click **More** (…) and choose **Download Policy Packet**: all policies as one compiled PDF, with their acceptance history. If it isn't offered, download each policy from its own page instead. The file downloads to the user's computer.
 3. Get the file. If you can read the user's Downloads folder, use it from there. Otherwise ask the user to attach it to this chat.
-4. Upload it to the client's Evident as in `references/knowledge.md`, passing `client_organization_id` on each call: `knowledge_document_upload_url_create` (`file_name`, `file_type`, `file_size`), PUT the bytes to the returned URL with its `upload_headers`, then `knowledge_document_create` with the `task_id`. A zip goes up as it is: Evident opens it.
-5. **One combined PDF.** When Evident finds several policies in one file, it adds a policy split to the client's Inbox. It shows up once Evident has read the file, usually within a few minutes. Look with `inbox_item_list` (`kinds: ["policy_split"]`, `client_organization_id`), and read it with `inbox_item_get` (`kind: "policy_split"`, `item_id`). Show the user the policies it found, with their pages, and ask whether to split the file into one document per policy or keep it as one file. Until then, Evident answers from the whole file.
+4. Upload it to the client's Evident as in `references/knowledge.md`, passing `client_organization_id` on each call: `knowledge_document_upload_url_create` (`file_name`, `file_type`, `file_size`), PUT the bytes to the returned URL with its `upload_headers`, then `knowledge_document_create` with the `task_id`.
+5. **The packet is one combined PDF.** When Evident finds several policies in one file, it adds a policy split to the client's Inbox. It shows up once Evident has read the file, usually within a few minutes. Look with `inbox_item_list` (`kinds: ["policy_split"]`, `client_organization_id`), and read it with `inbox_item_get` (`kind: "policy_split"`, `item_id`). Show the user the policies it found, with their pages, and ask whether to split the file into one document per policy or keep it as one file. Until then, Evident answers from the whole file.
    - **Split:** this is done on the Inbox page. Open the item's `link` in the browser, check the policy list and the sharing there with the user, and on their go click split.
    - **Keep as one file:** on their go, call `inbox_item_answer` with `kind: "policy_split"`, the `item_id`, `answer: "keep"` and `client_organization_id`. The first call returns a `confirmation_nonce`; call again with the same arguments plus the nonce.
 6. Report what was uploaded, and how the split was answered.
+
+### Drata's Knowledge Base, as copies
+
+1. Say first that these are copies: they won't be linked to Drata or change when Drata changes.
+2. In Drata, open **Settings › Knowledge Base**. Say how many entries there are, and if there are many, roughly how long copying them will take; wait for a go-ahead.
+3. Page through every entry. Copy each question and its approved answer exactly as written. Leave out entries with no answer, and count them.
+4. Put them in one CSV with the header `question,answer`, one pair per row, quoted where needed. Name it after the client, such as "Acme – Drata Knowledge Base.csv".
+5. These become the client's saved answers, so get the user's OK first ("Evident writes the answers" in `SKILL.md`): say how many pairs, name the client, and show the pairs or the file. One OK covers the whole file.
+6. Upload the CSV as in step 4 of "Vanta policies, as copies".
+7. Check they landed as saved answers. Once Evident has read the file (`knowledge_document_list` with `view="flat"`), search two or three of the questions with `knowledge_search`, or show the saved answers (`ui_show` `[{"part": "manager", "tab": "saved_answers"}]`). Report how many came in, and how many were left out with no answer. If they came in as an ordinary document instead of saved answers, say so plainly: Evident still answers from it.
 
 ## 6. Choose what comes in, and start the sync
 
@@ -110,17 +122,7 @@ Before choosing, say plainly what this sync brings in and what it can't. Name ea
 5. Call `integrations_source_selection_save` with `root_id`, `mode` (`everything`, or `custom` with `includes` as `{item_id, type}` from the browse), `expected_generation` (that `generation`), `owner_generations` (unchanged) and `client_organization_id`. The first call saves nothing: it returns what the change will do and a `confirmation_nonce`. Show the user that summary and wait for a yes. Then call again with the same arguments plus `confirmation_nonce`.
 6. If the save started a sync (`sync_triggered`), go on. If not, start one with `integrations_source_sync` (`root_id`, `client_organization_id`). A sync already running is not started twice.
 
-## 7. The subprocessor list (a one-time copy)
-
-The sync doesn't carry subprocessors. While it runs, offer once to copy the client's subprocessor list from Vanta or Drata into their Evident Trust Center. Say it is a copy: later changes in Vanta or Drata won't follow. On a no, skip this step. It needs a Trust Center admin and Evident's Trust Center plan; if a call says otherwise, say so and skip it.
-
-1. Read the list in the browser: the client's Trust Center in Vanta or Drata (its admin page, or the client's public Trust Center page). Note each one's name, domain and description where shown.
-2. Call `trust_center_subprocessor_list` (`client_organization_id`). Leave out any already there, by name or domain, including the names in each row's `merged_names`.
-3. Show the user the ones to add, and how many are already there. Ask whether they should show on the client's public Trust Center (published) or stay hidden for now. Recommend published only if they are public in Vanta or Drata.
-4. On their go, add each with `trust_center_subprocessor_save`: `name`, `domain` and `description` where present, `status` (`published` or `hidden`), and `client_organization_id`. Each add asks for confirmation: the first call returns a `confirmation_nonce`; their go covers the whole list, so call again with the same arguments plus the nonce. A name that already exists is refused: skip it and go on.
-5. Report how many were added, and any refused.
-
-## 8. Check it worked
+## 7. Check it worked
 
 1. Say the sync has started and that it can take a few minutes. Check `integrations_source_list` (`source`, `client_organization_id`) every minute or so, at most ten times, until the state is no longer `syncing`. If it is still syncing then, say so and offer to check again later.
 2. Report, naming the client:
@@ -128,7 +130,22 @@ The sync doesn't carry subprocessors. While it runs, offer once to copy the clie
    - What was skipped, and why: `integrations_source_browse` with `view: "skipped"` lists each item with its reason, such as "View only in Vanta", "No answer in Vanta", "Too long to sync from Vanta", or a file format Evident can't read. Say what the user can do about each kind, in one line, and name a vendor limit as the vendor's (step 5).
    - Anything that failed: `counts.failed`, and `view: "selection"` for the last error.
 3. New documents can raise conflicts with what the client's knowledge base already had. Check `knowledge_conflict_list` (or `conflict_list`) with `status="open"` and offer to settle them (`references/knowledge.md`).
-4. Update the resume note to "done", and go to the next client if there is one.
+
+## 8. The subprocessor list
+
+**Vanta.** Newer Evident brings the subprocessor list from the client's Vanta Trust Center in with the sync, and keeps it current. After the first sync, call `trust_center_subprocessor_list` (`client_organization_id`), and look in the client's Inbox (`inbox_item_list`) for a note about subprocessors the sync added. If the list came in, report what came in and stop here. If Vanta has several Trust Centers and none is chosen, the Vanta card says to choose one: give the user its `settings_url`. If the list didn't come in, offer the copy below.
+
+**Drata** has no API for its subprocessor list, so always offer the copy below.
+
+**The one-time copy.** Offer it once. Say it is a copy: later changes in Vanta or Drata won't follow. On a no, skip this step. It needs a Trust Center admin and Evident's Trust Center plan; if a call says otherwise, say so and skip it.
+
+1. Read the list in the browser: the client's Trust Center in Vanta or Drata (its admin page, or the client's public Trust Center page). Note each one's name, domain and description where shown.
+2. Call `trust_center_subprocessor_list` (`client_organization_id`). Leave out any already there, by name or domain, including the names in each row's `merged_names`.
+3. Show the user the ones to add, and how many are already there. Ask whether they should show on the client's public Trust Center (published) or stay hidden for now. Recommend published only if they are public in Vanta or Drata.
+4. On their go, add each with `trust_center_subprocessor_save`: `name`, `domain` and `description` where present, `status` (`published` or `hidden`), and `client_organization_id`. Each add asks for confirmation: the first call returns a `confirmation_nonce`; their go covers the whole list, so call again with the same arguments plus the nonce. A name that already exists is refused: skip it and go on.
+5. Report how many were added, and any refused.
+
+Then update the resume note to "done", and go to the next client if there is one.
 
 ## 9. When something is wrong
 
@@ -158,4 +175,4 @@ Without browser controls, give the same steps for the user to click, one client 
 1. Steps 1 and 2 as written: check the state, ask the acknowledgement, call `integrations_source_connect` and give the `settings_url` link.
 2. The vendor steps from step 3 as a short numbered list, with the link (`https://app.vanta.com` or `https://app.drata.com`) and the exact names: a new app or key called "Evident", read-only. Tell them to copy the secret straight into the Evident page and never into chat.
 3. Ask the same-company question from step 4 before they paste.
-4. When they say it is connected, do steps 5, 6 and 8 yourself. For Vanta policies, they click **Export all** and attach the file; you upload it. For step 7, ask them to paste the subprocessor list (names and domains, no secrets) and go on from there.
+4. When they say it is connected, do steps 5, 6 and 7 yourself. For Vanta policies, they download the Policy Packet and attach it; you upload it. Drata's Knowledge Base and the subprocessor list (step 8): ask them to paste the entries (no secrets) and go on from there.
