@@ -44,6 +44,7 @@ Then:
 
 - **No card and no open conflicts, and both calls worked:** say "Nothing in your knowledge base needs fixing right now: Evident's knowledge review hasn't found anything, and there are no open conflicts." Then stop. Do not look for problems yourself.
 - **No card, but open conflicts:** work from the conflicts alone, and say the review hasn't found anything yet.
+- **A card with nothing left** (its `problem_count` is 0, because everything it found is settled, and there are no open conflicts): say "Nothing in your knowledge base needs fixing right now: everything Evident's last knowledge review found is settled, and there are no open conflicts." If it has tidy-up steps, offer them as optional, in one line. Then stop. With open conflicts, work from them alone.
 - **A call fails:** say which part Evident can't give you right now, and carry on with the other part. Never say nothing needs fixing when a call failed.
 
 The review's plan is its steps, in rank order: every change to what answers say first, biggest wins first, then the optional tidy-up that only deletes or stops syncing what Evident already held back from answers. Read it from whichever the reply has:
