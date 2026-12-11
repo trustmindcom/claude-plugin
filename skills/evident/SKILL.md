@@ -84,6 +84,7 @@ Read the file before acting, and read only the files you need. Each one is short
 | A questionnaire, RFI or RFP on a customer's vendor portal (OneTrust, Whistic, ServiceNow, a link), including answers changed on the portal | `references/portal.md` | Anyone |
 | Review or approve answers, or "what's waiting on me?" | `references/review.md` | Editors, admins, anyone with a review request |
 | Documents, integrations, conflicts, gaps, saved answers | `references/knowledge.md` | Editors, admins |
+| "Fix my knowledge base": clearing the knowledge review and open conflicts in batches, at the pages' sources | The `fix-knowledge-base` skill | Editors, admins |
 | Connecting Vanta or Drata, for one client or several ("set up Vanta for Acme", "connect Drata for all my clients"): both sides, what to bring in, the first sync | `references/connect-vanta-drata.md` | Editors, admins |
 | Products, approvals, routing, answer style, members, Slack or Teams, the Trust Center | `references/setup.md` | Admins |
 | Working in a client, when `account_get` returns `clients` | `references/service-provider.md` | Anyone with clients |
