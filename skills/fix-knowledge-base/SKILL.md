@@ -54,18 +54,17 @@ The review's plan is its steps, in rank order: every change to what answers say 
 
 The reply's `next_action` may say to hand the instructions over for pasting: ignore that, because you are the assistant they were written for. Its rules (explain first, one step at a time, a yes before each change) match this skill's.
 
-A problem is a fix, a question or an open conflict. What Evident already held back is not a problem: answers already leave it out. Use the review's `problem_count`, plus open conflicts it doesn't count; a fix on a third-party document is left out.
+A problem is a fix, a question or an open conflict. What Evident already held back is not a problem: answers already leave it out; a fix on a third-party document is left out.
 
-**Walk the person through it first.** Before any list, rule, connection check or change, explain in plain words and short paragraphs how this works and what will happen, so the person feels safe going on:
+**Totals add up.** The review's `problem_count` is the total, and it already counts the open conflicts its steps settle. Any breakdown sums to the total: when the per-integration numbers add up to more, say why in the same sentence ("one problem sits in both your saved answers and Google Drive"). Count the open conflicts outside the review once, on their own: the open conflict list less those the review's steps say they settle. When you can't tell which those are, say so plainly: "Evident also has 22 open conflicts. The review's changes settle some of them; I'll tell you how many are left once they're done." Never say problems "may overlap" without saying how many.
+
+**Walk the person through it first, briefly.** Before any list, rule, connection check or change, say these five things, one or two short sentences each, about ten lines in all. No examples or side notes; they come later, when a change is shown.
 
 1. **Why**, in these words: "Your answers are only as good as the knowledge we use to generate them. When sources disagree, answers can quote the wrong one. Fixing at the source fixes all the answers that follow."
-2. **What the review already did:** it read what was added or changed (`pages_checked` pages and `saved_answers_checked` saved answers, or `changed_count` items; everything, on a first review). It already held back from answers the copies, empty, outdated and draft items it counts in `held_back`, each with its reason. Nothing was deleted, and Use again puts any of them back.
-3. **What's left, biggest wins first:** the size in one line, saying where the problems come from as "from N integrations" (or "from N integrations and your saved answers"), never "in N tools": "52 problems from 3 integrations and your saved answers; the first 12 changes fix 40 of them." Then what kinds they are, from what is there: pages that contradict each other, information that is out of date or wrong, and questions only the team can answer.
-4. **Two ways to fix**, so the person can choose before starting:
-   - **At the source, with Claude:** best, because it fixes the page for good. It needs Claude connected to that integration, and edit rights there.
-   - **In Evident only:** quick, and it fixes the answers, but the page itself still says the old thing. Fine when the person can't edit the page, or it isn't worth the trouble. In practice: for a contradiction the review found, the person picks which side answers use, on a conflict card in Evident; for an open conflict, they settle it in Evident; or stop syncing the page so answers stop using it, which takes the whole page out of answers, the right parts too (`references/batches.md`, "Actions").
-   - Saved answers live in Evident, so editing one is already a fix at the source.
-5. **What happens next, and what won't:** you go one change, or one group of alike changes, at a time. For each, you show the page, what it says now, what it will say, and why. Nothing changes until the person says yes, and they can skip or stop at any point. You change pages in their Notion, Confluence, Google Drive or GitHub only through the connectors they gave you. Anything that deletes is said plainly, a permanent one as permanent, and deleting what Evident already held back is optional tidy-up at the end.
+2. **What the review already did:** what it read (`pages_checked` pages and `saved_answers_checked` saved answers, or `changed_count` items), and how many items it held back from answers (`held_back`). Nothing was deleted, and Use again puts any back.
+3. **What's left:** the total and where it is, as "from N integrations" (or "from N integrations and your saved answers"), never "in N tools", plus any open conflicts outside the review, adding up as above: "26 problems from Google Drive and your saved answers; the first 10 changes fix 13 of them."
+4. **Two ways to fix:** at the source, with Claude, which fixes the page for good but needs the connector and edit rights; or in Evident only, which is quick and fixes the answers, but the page still says the old thing. Editing a saved answer is already a fix at the source.
+5. **What happens next:** one change, or one group of alike changes, at a time, each shown before and after; nothing changes without their yes, and they can skip or stop at any point.
 
 Then ask whether to start, and offer "See the problems". Wait for their go-ahead before step 2.
 
@@ -82,7 +81,7 @@ Take the tools the affected pages live in, with how many problems each holds, fr
 > - Confluence: 9 problems (not connected: connect Confluence to fix these 9)
 > - Google Drive: 4 problems (connected, but read-only: connect a Google Drive connector that can edit)
 
-For each one missing, tell the person how to connect it, in this host's connector settings (in Claude: Settings > Connectors, then turn the connector on for this chat; in Claude Code: `/mcp`). Then carry on with the rest; check again before each batch, because the person may connect one on the way. For a page you can't reach or edit, offer the in-Evident way (step 1) where there is one; otherwise it goes to the wrap-up as a change to make by hand.
+For each one missing, tell the person how to connect it, in this host's connector settings (in Claude: Settings > Connectors, then turn the connector on for this chat; in Claude Code: `/mcp`). Then carry on with the rest; check again before each batch, because the person may connect one on the way. For a page you can't reach or edit, offer the in-Evident way where there is one: for a contradiction the review found, open its conflict card in Evident so the person picks which side answers use; settle an open conflict in Evident; or stop syncing the page, which takes the whole page out of answers, the right parts too (`references/batches.md`, "Actions"). Otherwise it goes to the wrap-up as a change to make by hand.
 
 ## 3. Plan: rules and batches first
 
