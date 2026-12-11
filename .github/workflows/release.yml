@@ -30,7 +30,7 @@ jobs:
           next="$major.$minor.$((patch + 1))"
           jq --arg v "$next" '.version = $v' .claude-plugin/plugin.json > plugin.json.tmp
           mv plugin.json.tmp .claude-plugin/plugin.json
-          # The skill and /evident:start send the version with plugin_seen; keep them in step.
+          # The skill and /evident:start send the version with their first account_get; keep them in step.
           sed -i "s/\"plugin_version\": \"$current\"/\"plugin_version\": \"$next\"/g" skills/evident/SKILL.md commands/start.md
           echo "version=$next" >> "$GITHUB_OUTPUT"
 
