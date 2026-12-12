@@ -9,17 +9,16 @@ Some organizations answer questionnaires on behalf of several client companies: 
 
 ## Read across clients, change one client per chat
 
-Reading several clients does no harm on its own; the harm comes when something read in one client is written into another. So the line is between reading and changing.
+Reading several clients does no harm on its own; the harm comes when something read in one client ends up written into another. So reads can cross clients, and changes happen in a chat that holds only the client being changed.
 
 - **Read across clients freely.** Status, overviews, comparisons and lookups in several clients can share one chat. Never put two clients' data in one answer, and name the client beside everything you show.
-- **Change one client per chat.** A change is anything that writes to Evident: an answer, an approval, an assignment, a setting, a document, a connection. Once this chat has changed one client, and the user asks for a change in another, say so and suggest a new chat for that client, or the chat they already use for it. A Claude project for Evident, with one chat per client, lets them move between clients without starting over. If they still want it here, treat it as a change in several clients, below.
+- **Change a client only in a chat that holds no other client's data.** A change is anything that writes to Evident: an answer, an approval, an assignment, a setting, a document, a connection. Before a change, check this chat: if it holds another client's answers, documents or lookups, or has already changed another client, don't make the change. Say why, and suggest a new chat for this client, or the chat they already use for it. An overview's client names, counts, dates and status don't count. A Claude project for Evident, with one chat per client, lets them move between clients without starting over.
 - **Several clients in one chat only on a yes.** When the user asks for the same change in several clients ("assign this to Dana in all my clients"), first list every client you will change and what will change in each, and wait for their yes. Then make one call per client, each naming its client, and report the result client by client. A client added later needs its own yes.
 - **Never use what you read in one client to write into another:** not its knowledge, answers, answer style, documents or people. If a request is ambiguous about which client, ask.
 
 ## Answers built from outside sources
 
-Building answers for a client from sources outside Evident ("Evident writes the answers" in `SKILL.md`) needs a clean chat: another client's answers, documents or lookups earlier in the chat can slip into the text, even when this chat has changed nothing.
+Building answers for a client from sources outside Evident ("Evident writes the answers" in `SKILL.md`) is a change like any other, so it happens only in a chat that holds no other client's data, as above. Also:
 
-- Before you build answers from outside sources for a client, check whether this chat holds another client's answers, documents or lookups. If it does, say so and suggest a new chat for this client, or going back to the chat they use for it.
 - A lookup the user asks for is for this client. If what you find is about another company, show it and ask before using it.
 - When you show answers for the user's OK, name the client.
