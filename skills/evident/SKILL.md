@@ -65,7 +65,7 @@ Before any browser work, check which tools you actually have:
 
 ## Roles
 
-At the start of a session, before any other Evident call, call `account_get` (or `authorization_whoami`) once, with `{"plugin_version": "0.2.19"}`. That is how Evident learns the plugin is here; make no separate call to record it. If it returns `plugin_suggestion`, ignore it: the user already has the plugin. Its `role` decides what you offer:
+At the start of a session, before any other Evident call, call `account_get` (or `authorization_whoami`) once, with `{"plugin_version": "0.2.20"}`. That is how Evident learns the plugin is here; make no separate call to record it. If it returns `plugin_suggestion`, ignore it: the user already has the plugin. Its `role` decides what you offer:
 
 - `admin`: everything, including `references/setup.md`.
 - `knowledge_editor`: everything except setup.
