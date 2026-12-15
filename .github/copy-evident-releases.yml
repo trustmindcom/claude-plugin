@@ -1,0 +1,50 @@
+# Copies each new Evident plugin release into your own private repository.
+#
+# Setup: copy this file to .github/workflows/copy-evident-releases.yml in your private
+# repository, commit it to the default branch, and run it once from the Actions tab.
+# It then checks once a day. It uses the repository's own token and needs no secrets.
+#
+# What it does: when the latest release at trustmindcom/claude-plugin has a different plugin
+# version than your copy, it makes your repository's files match that release and commits them.
+# Your .git files and your own .github folder are left alone; any other file that is not in
+# the release is removed. Git history keeps anything it replaces.
+name: Copy Evident plugin releases
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: copy-evident-releases
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the latest release
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/evident-plugin.zip" \
+            https://github.com/trustmindcom/claude-plugin/releases/latest/download/evident-plugin.zip
+          unzip -q "$RUNNER_TEMP/evident-plugin.zip" -d "$RUNNER_TEMP/release"
+
+      - name: Copy it in if the version changed
+        run: |
+          new=$(jq -r .version "$RUNNER_TEMP/release/.claude-plugin/plugin.json")
+          current=$(jq -r .version .claude-plugin/plugin.json 2>/dev/null || echo none)
+          if [ "$new" = "$current" ]; then
+            echo "Already on $current."
+            exit 0
+          fi
+          rsync -a --delete --exclude='/.git' --exclude='/.github' "$RUNNER_TEMP/release/" ./
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Evident plugin v$new"
+          git push
