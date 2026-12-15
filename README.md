@@ -68,6 +68,10 @@ Claude suggests a feature rarely: only right after something you did, never one 
 
 The on-screen tour runs only when you ask where something is or how to do it, or accept the one offer in `/evident:start`. "Stop suggesting" also stops that offer; if you decline it once, it is not offered again. It draws only on the Evident app, marks each bubble "Evident is showing this", and you can close it at any time. It never types your password. If the app asks you to sign in, Claude stops and waits for you.
 
+## Keep a private copy up to date
+
+If your organization keeps its own private copy of this plugin, [`.github/copy-evident-releases.yml`](.github/copy-evident-releases.yml) is a ready-made GitHub workflow that copies each new release into it once a day. The header of the file says how to set it up, and the [Claude Team and Enterprise guide](https://evident.security/mcp/claude-teams/) covers what to do in Claude.
+
 ## Uninstall
 
 - In Claude Code, run `/plugin uninstall evident`. To also forget the marketplace, run `/plugin marketplace remove evident`.
