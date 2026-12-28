@@ -21,7 +21,7 @@ Run the Evident first run. Load the `evident` skill first. Keep it short and use
    - Members: ask about the company's security and product and get answers with sources, work questionnaires and portals, and answer what is assigned to them.
 5. **Recommend the first step that matches**, in this order. When they accept, open the widget it names (step 8), not in this first reply:
    1. Editor or admin with an empty knowledge base: load knowledge (`references/knowledge.md`). Opens `[{"part": "manager", "tab": "documents"}]`.
-   2. Editor or admin with open conflicts: resolve them, one at a time. On a questionnaire, opens `[{"part": "decision", "questionnaireId": "<id>", "kind": "conflict"}]`; otherwise `references/knowledge.md`.
+   2. Editor or admin with open conflicts: resolve them, on the user's choice for each. On a questionnaire, opens `[{"part": "decision", "questionnaireId": "<id>", "kind": "conflict"}]`; otherwise `references/knowledge.md`.
    3. Anyone with assigned questions or review requests: work through them. Opens `question_review` on the questionnaire that holds them.
    4. Editor or admin with questionnaires waiting for approval: review and approve (`references/review.md`). Opens `question_review` on that questionnaire.
    5. Member with an empty knowledge base: say answers will be thin until their team adds documents, and add: "A Knowledge Editor can add this. Ask your admin for the Knowledge Editor role if you need to add documents yourself." Then go to 6.
