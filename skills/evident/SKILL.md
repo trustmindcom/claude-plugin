@@ -67,8 +67,8 @@ Before any browser work, check which tools you actually have:
 
 Evident's tools can reach you from more than one connector: the plugin's own and one added by hand, which may point at another Evident workspace or environment. Before your first Evident call, check your tool names, deferred ones included. If `account_get` (or `authorization_whoami`) is there from more than one connector:
 
-- Use only the plugin's: `plugin:evident:evident` in Claude Code, elsewhere the one listed on the plugin's Connectors tab.
-- Tell the user once in the conversation that Evident is connected twice, name the other connector as your tools show it, and say how to remove that one, with its name filled in: under Settings > Connectors if it was added in Claude (in Claude Code, a `claude_ai_` name), otherwise `claude mcp remove` and the name. If the names don't show which is which, say to keep the one on the plugin's Connectors tab and remove the other.
+- Use only the plugin's: `plugin:evident:evident` in Claude Code, elsewhere the one listed under Connectors on the plugin's page. If your tool names don't show which that is, ask which to use before calling any.
+- Tell the user once in the conversation that Evident is connected twice, name the other connector as your tools show it, and say how to disconnect or remove that one, with its name filled in: under Settings > Connectors if it was added in Claude (in Claude Code, a `claude_ai_` name), with `claude mcp remove` and the name if added in Claude Code, or in that app's own settings in ChatGPT and Codex.
 - Then carry on with the request.
 
 ## Roles
