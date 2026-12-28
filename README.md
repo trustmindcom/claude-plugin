@@ -45,7 +45,7 @@ Evident never logs your conversation with Claude, your answers or your documents
 ## What it never does
 
 - Press Submit on a portal. You submit.
-- Pick a side in a knowledge conflict. You choose a side for each conflict, and can confirm the ones you've decided together.
+- Pick a side in a knowledge conflict. You choose a side for each conflict, and can then confirm several choices at once.
 - Write a price, discount or other commercial figure, or accept a contract term.
 - Answer, fill or edit a questionnaire file on your computer. Claude reads it to identify its company, due date, products and instructions, then uploads it to Evident for answering.
 - Look for answers or write them on its own. Evident writes the answers. Claude writes one only when you ask: your own answer as you gave it, or one built from sources you point it to outside Evident, saved only after you OK its exact text.
