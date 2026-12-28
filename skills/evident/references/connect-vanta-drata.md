@@ -99,7 +99,7 @@ Before choosing, say plainly what this sync brings in and what it can't. Name ea
    - **Split:** this is done on the Inbox page. Open the item's `link` in the browser, check the policy list and the sharing there with the user, and on their go click split.
    - **Keep as one file:** on their go, call `inbox_item_answer` with `kind: "policy_split"`, the `item_id`, `answer: "keep"` and `client_organization_id`. The first call returns a `confirmation_nonce`; call again with the same arguments plus the nonce.
 6. Report what was uploaded, and how the split was answered.
-7. **Conflicts.** Check `knowledge_conflict_list` (or `conflict_list`) with `status="open"` (`client_organization_id`). If any are open, say how many and offer to walk the user through them, one at a time, as in "Conflicts" in `references/knowledge.md`. Never pick a side for them.
+7. **Conflicts.** Check `knowledge_conflict_list` (or `conflict_list`) with `status="open"` (`client_organization_id`). If any are open, say how many and offer to walk the user through them, as in "Conflicts" in `references/knowledge.md`. Never pick a side for them.
 
 ### Drata's Knowledge Base, as copies
 
@@ -110,7 +110,7 @@ Before choosing, say plainly what this sync brings in and what it can't. Name ea
 5. These become the client's saved answers, so get the user's OK first ("Evident writes the answers" in `SKILL.md`): say how many pairs, name the client, and show the pairs or the file. One OK covers the whole file.
 6. Upload the CSV as in step 4 of "Vanta policies, as copies".
 7. Check they landed as saved answers. Once Evident has read the file (`knowledge_document_list` with `view="flat"`), search two or three of the questions with `knowledge_search`, or show the saved answers (`ui_show` `[{"part": "manager", "tab": "saved_answers"}]`). Report how many came in, and how many were left out with no answer. If they came in as an ordinary document instead of saved answers, say so plainly: Evident still answers from it.
-8. **Conflicts.** Check `knowledge_conflict_list` (or `conflict_list`) with `status="open"` (`client_organization_id`). If any are open, say how many and offer to walk the user through them, one at a time, as in "Conflicts" in `references/knowledge.md`. Never pick a side for them.
+8. **Conflicts.** Check `knowledge_conflict_list` (or `conflict_list`) with `status="open"` (`client_organization_id`). If any are open, say how many and offer to walk the user through them, as in "Conflicts" in `references/knowledge.md`. Never pick a side for them.
 
 ## 6. Choose what comes in, and start the sync
 

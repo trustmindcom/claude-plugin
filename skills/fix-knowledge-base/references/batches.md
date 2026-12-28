@@ -9,7 +9,7 @@ A rule clears many problems with one decision. Offer the two or three that would
 Principles:
 
 - A rule only selects items. Each rule becomes a batch, and the batch is shown in full before anything changes.
-- Rules never cross the safety lines: no third-party documents, no conflicts settled in bulk, no not-backed item treated as settled.
+- Rules never cross the safety lines: no third-party documents, no conflicts settled by a rule, no not-backed item treated as settled.
 - A rule the person writes is said back in one line, with what it matches, before it becomes a batch. If it is ambiguous, ask once.
 - Rules last for this conversation only. Say so if the person asks.
 
@@ -66,7 +66,7 @@ Other Evident changes:
 | --- | --- | --- |
 | Delete a whole questionnaire, only when the person asks | `questionnaires_delete` (or `questionnaire_delete`) with its ids. It fixes nothing: its saved answers stay in answers | Restorable from the dashboard for 30 days |
 | Put a held-back page or saved answer back in answers | `knowledge_document_use_again` with `{"document_ids": [...]}` or `{"saved_answer_ids": [...]}` | None from here; later reviews won't hold it back again |
-| Settle a conflict | `references/knowledge.md` in the `evident` skill, one at a time | Depends on the choice |
+| Settle a conflict | `references/knowledge.md` in the `evident` skill: the person decides each one, and the decided ones go in one call | Depends on the choice |
 | Fix a contradiction the review found in Evident only, when the person can't or won't edit the page | `knowledge_review_contradiction_open` with `{"review_id": the card's review_id, "fix_number": the fix's number}`. It opens the conflict card, or finds the one already there, and never settles it. Its `status`: `open` (settle that `conflict_id` as for any conflict, on the person's choice), `settled`, or `not_supported` / `not_a_conflict` / `unavailable` with a `reason` (for example, the page changed since the review). If the tool isn't offered, the fix stays at the source or on the by-hand list | Depends on the choice; the page still says the old thing |
 
 - **Removals confirm in two calls.** A delete or bulk removal's first call changes nothing: it returns a summary and a `confirmation_nonce`. Put that summary in the batch you show. After the person's yes, call again with the same arguments plus that `confirmation_nonce`. If the host shows its own confirmation, the person answers there too.
