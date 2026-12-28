@@ -63,6 +63,14 @@ Before any browser work, check which tools you actually have:
 - Say the limit once, before starting, with the next step: enable visible browser controls, switch to Chrome for attachments, or have the user upload the files. Never start a portal fill that will hit a limit halfway.
 - Name the product limit honestly ("this browser can't attach files"), never as an Evident error.
 
+## Connected twice
+
+Evident's tools can reach you from more than one connector: the plugin's own and one added by hand, which may point at another Evident workspace or environment. Before your first Evident call, check your tool names, deferred ones included. If `account_get` (or `authorization_whoami`) is there from more than one connector:
+
+- Use only the plugin's: `plugin:evident:evident` in Claude Code, elsewhere the one listed under Connectors on the plugin's page. If your tool names don't show which that is, ask which to use before calling any.
+- Tell the user once in the conversation that Evident is connected twice, name the other connector as your tools show it, and say how to disconnect or remove that one, with its name filled in: under Settings > Connectors if it was added in Claude (in Claude Code, a `claude_ai_` name), with `claude mcp remove` and the name if added in Claude Code, or in that app's own settings in ChatGPT and Codex.
+- Then carry on with the request.
+
 ## Roles
 
 At the start of a session, before any other Evident call, call `account_get` (or `authorization_whoami`) once, with `{"plugin_version": "0.2.22"}`. That is how Evident learns the plugin is here; make no separate call to record it. If it returns `plugin_suggestion`, ignore it: the user already has the plugin. Its `role` decides what you offer:

@@ -1,5 +1,7 @@
 {
   "name": "evident",
+  "displayName": "Evident",
+  "icon": "./logo.png",
   "description": "Evident for Claude: answers about your company's security, trust and product from Evident, plus questionnaires, vendor portals, reviews and knowledge, with a skill that can show users around the app.",
   "version": "0.2.22",
   "author": {

@@ -4,7 +4,9 @@ description: Get started with Evident in Claude
 
 Run the Evident first run. Load the `evident` skill first. Keep it short and use the user's real data; never a canned demo. Ask, wait, continue: never send all of it as one wall of text.
 
-1. **Check the connection.** Call `account_get` (or `authorization_whoami`) with `{"plugin_version": "0.2.22"}`; this tells Evident the plugin is here, so make no other call for that. Ignore any `plugin_suggestion` in the reply. If it fails, tell the user to connect Evident from the plugin's Connectors tab (in Claude Code, run `/mcp` and sign in to `plugin:evident:evident`), and stop. Its `role` is `admin`, `knowledge_editor` or `member`; treat any custom or unknown role as member.
+1. **Check the connection.** First apply "Connected twice" in the skill's `SKILL.md`. Call `account_get` (or `authorization_whoami`) with `{"plugin_version": "0.2.22"}`; this tells Evident the plugin is here, so make no other call for that. Ignore any `plugin_suggestion` in the reply. If it fails, tell the user to connect Evident from the plugin's Connectors tab (in Claude Code, run `/mcp` and sign in to `plugin:evident:evident`), and stop. Its `role` is `admin`, `knowledge_editor` or `member`; treat any custom or unknown role as member.
+
+   Start your reply with where they are signed in, from that call: "Signed in to <organization_name> as <email>." Then how to switch: "Wrong account? Sign out of Evident in your browser, then disconnect Evident and connect it again, under Connectors on the plugin's page (in Claude Code: `/mcp`, `plugin:evident:evident`, Clear authentication, then Authenticate)." If a connector other than the plugin's answered, name it after the email and use it in these steps instead. Only when the reply lists `clients`, add: "For another workspace on this account, tell me its name." Do not ask them to confirm: say it and carry on.
 2. **Read their workspace in one parallel round:**
    - `questionnaires_open_work_get` (or `questionnaire_triage_open_work`): open work, what is assigned to them, and review requests.
    - `questionnaires_list` (or `questionnaire_list`).
