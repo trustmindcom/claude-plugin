@@ -67,13 +67,13 @@ Before any browser work, check which tools you actually have:
 
 Evident's tools can reach you from more than one connector: the plugin's own and one added by hand, which may point at another Evident workspace or environment. Before your first Evident call, check your tool names, deferred ones included. If `account_get` (or `authorization_whoami`) is there from more than one connector:
 
-- Use only the plugin's: in Claude Code `plugin:evident:evident`, whose tools start `mcp__plugin_evident_evident__`; elsewhere the one listed under Connectors on the plugin's page. If your tool names don't show which that is, call `account_get` (or `authorization_whoami`) on each with no arguments, describe each by its workspace and email, and ask which to use before anything else. Once they pick, make the versioned first call under Roles on that one.
+- Use only the plugin's: in Claude Code `plugin:evident:evident`, whose tools start `mcp__plugin_evident_evident__`; elsewhere the one listed under Connectors on the plugin's page. If your tool names don't show which that is, call `account_get` (or `authorization_whoami`) on each with no arguments, describe each by its connector name, workspace and email, and ask which to use before anything else. If two look alike, have them check which is the plugin's before removing either. Once they pick, make the versioned first call under Roles on that one.
 - Tell the user once in the conversation that Evident is connected twice, name the other connector, and say how to disconnect or remove that one, with the name the app lists for it (tool names can turn spaces into `_`, so tell them to check it under Settings > Connectors or with `claude mcp list`): under Settings > Connectors if it was added in Claude (in Claude Code, a `claude_ai_` name), with `claude mcp remove` and the name if added in Claude Code, in that app's own settings in ChatGPT and Codex, and otherwise wherever it was added.
 - Then carry on with the request.
 
 ## Roles
 
-At the start of a session, before any other Evident call, call `account_get` (or `authorization_whoami`) once, with `{"plugin_version": "0.2.23"}`. That is how Evident learns the plugin is here; make no separate call to record it. If it returns `plugin_suggestion`, ignore it: the user already has the plugin. Its `role` decides what you offer:
+At the start of a session, before any other Evident call (the lookups under "Connected twice" aside), call `account_get` (or `authorization_whoami`) once, with `{"plugin_version": "0.2.23"}`. That is how Evident learns the plugin is here; make no separate call to record it. If it returns `plugin_suggestion`, ignore it: the user already has the plugin. Its `role` decides what you offer:
 
 - `admin`: everything, including `references/setup.md`.
 - `knowledge_editor`: everything except setup.
