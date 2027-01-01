@@ -55,7 +55,7 @@ Each step in the review's instructions gives its exact call: use that. The table
 | --- | --- | --- |
 | `fix_page` | Edit each of its `pages` at its source through the connector, as its fixes say; one fix can span pages in several tools (its `title` names them). A saved answer: `knowledge_answer_update` with `{"entry_id": its item_id, "answer_text": ...}` | The source's own history; a saved answer keeps its earlier versions |
 | `stop_syncing` | For each of `synced_items`: read the selection of its `root_id`, leave the item out of it, and save it (below) | Include the item again |
-| `remove_upload` | `knowledge_document_delete` (or `knowledge_base_remove`) with `{"target": {"kind": "document", "document_id": ...}}` | None: permanent |
+| `remove_upload` | `knowledge_document_delete` (or `knowledge_base_remove`) with `{"target": {"kind": "document", "document_id": ...}}`. With older versions, that call only lists them: ask which to remove, then add the `scope` ("Documents" in the `evident` skill's `references/knowledge.md`) | None: permanent |
 | `remove_questionnaire_answers` | Every saved answer the questionnaire had at review time, all of them flagged: delete each of its `pages` as for `remove_saved_answers`. Answers saved since stay, and so does the questionnaire | Each saved answer can be restored with `knowledge_answer_restore` |
 | `remove_saved_answers` | `knowledge_answer_delete` with `{"entry_id": ...}`, once for the `item_id` of each of its `pages`, after the one yes to the batch | Each can be restored with `knowledge_answer_restore` |
 | `answer_question` | Ask the person (SKILL.md, steps 5 and 6) | n/a |
