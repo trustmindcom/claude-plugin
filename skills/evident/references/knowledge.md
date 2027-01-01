@@ -11,6 +11,12 @@ Add only new knowledge: policies, reports, documents and answers a person wrote.
 1. Call `knowledge_document_upload_url_create` for the file, PUT the bytes to the returned URL, sending `upload_headers`, then call `knowledge_document_create`. If you can't send the file to its `upload_url`, follow what the upload link's reply says to do then, so the user knows why it didn't go through (the error you got, never a guess) and where to upload it themselves. If an Evident tool refuses for a reason you can't correct, say what it said and stop.
 2. Report what was added, in a line or two. Then check for new conflicts (`knowledge_conflict_list` (or `conflict_list`), below) and offer to settle them.
 3. `knowledge_document_list` shows what is there, by source and folder, or newest first with `view="flat"`. `knowledge_document_delete` removes a source, folder or document: say exactly what will go and get a yes first.
+4. A document with older versions can be deleted three ways, set by `scope` in `{"target": {"kind": "document", "document_id": ..., "scope": ...}}`:
+   - `all`, with the current version's ID: every version.
+   - `latest_only`, with the current version's ID: only the current version, and the previous one becomes current.
+   - `previous_version`, with an older version's ID: only that version.
+
+   If the user hasn't said which, leave `scope` out: nothing is removed and the reply lists the versions. Show them and ask which to remove. With a `scope`, the first call removes nothing and returns a summary and a `confirmation_nonce`. Their request is not a yes to it, even when it named the versions: show the whole summary (the versions that go, which one becomes current, any wider Trust Center access, the saved answers that go too, and that it is permanent) and wait. After their yes, send the same `target` again with the `confirmation_nonce` and no other field. If that call removes nothing (the version history changed, say), call again without the nonce and show the new result: a new `confirmation_nonce` always needs a new yes.
 
 ## Integrations
 
